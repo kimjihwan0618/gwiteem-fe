@@ -4,8 +4,8 @@ export const confirmDialogStyles = {
   panel:
     "animate-state-in relative z-10 w-full max-w-sm rounded-card border border-border bg-white p-6 text-center shadow-2xl",
   icon: "mx-auto grid size-11 place-items-center rounded-full bg-warning-50 text-warning-500",
-  title: "text-lg font-bold text-ink",
-  titleWithIcon: "mt-4 text-lg font-bold text-ink",
+  title: "text-lg font-semibold text-ink",
+  titleWithIcon: "mt-4 text-lg font-semibold text-ink",
   description: "mt-2 text-sm leading-relaxed text-muted",
   actions: "mt-6 grid grid-cols-2 gap-2",
 } as const;

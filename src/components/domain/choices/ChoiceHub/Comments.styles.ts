@@ -11,7 +11,7 @@ export const commentStyles = {
   replyLabel: "mb-2 block text-xs font-semibold text-muted",
   root: "animate-state-in",
   tabs: "relative mb-5 grid grid-cols-2 border-b border-border",
-  tab: "p-3 text-sm font-bold text-muted transition-colors aria-selected:text-brand-700 focus-visible:outline-2 focus-visible:outline-brand-500",
+  tab: "p-3 text-sm font-semibold text-muted transition-colors aria-selected:text-brand-700 focus-visible:outline-2 focus-visible:outline-brand-500",
   byline: "mb-3 flex items-center justify-between gap-3 text-xs text-muted",
   composer: "flex items-start gap-3 border-b border-border pb-5",
   input:
@@ -21,11 +21,11 @@ export const commentStyles = {
   list: "divide-y divide-border",
   row: "flex gap-3 py-5",
   avatar:
-    "flex size-8 shrink-0 items-center justify-center overflow-hidden rounded-full bg-surface-muted text-sm font-bold text-muted",
+    "flex size-8 shrink-0 items-center justify-center overflow-hidden rounded-full bg-surface-muted text-sm font-semibold text-muted",
   image: "size-full object-cover",
   body: "min-w-0 flex-1",
   header: "flex flex-wrap items-center gap-2 text-xs",
-  author: "font-bold text-ink",
+  author: "font-semibold text-ink",
   time: "text-muted",
   actions: "ml-auto flex items-center gap-2",
   icon: "inline-flex min-h-7 items-center gap-1 rounded-md px-1 text-muted transition-colors hover:text-brand-700 disabled:opacity-50 aria-pressed:text-danger-500 focus-visible:outline-2 focus-visible:outline-brand-500",

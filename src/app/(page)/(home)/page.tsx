@@ -12,7 +12,7 @@ export async function generateMetadata({ searchParams }: Props) {
     (key) => key.startsWith("utm_") || ["gclid", "fbclid"].includes(key),
   );
   return pageMetadata(
-    "귀뜸 | 오늘, 당신의 선택은? 일상 고민 투표",
+    params.view === "my" ? "마이 | 귀뜸" : "속마음 | 귀뜸 — 당신의 선택은?",
     siteDescription,
     "/",
     isMainPage,

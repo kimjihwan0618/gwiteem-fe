@@ -3,13 +3,14 @@ import { choiceHubStyles } from "./styles";
 
 export function ChoiceSkeleton() {
   return (
-    <>
-      <Skeleton className={choiceHubStyles.skeletonFeatured} />
-      <div className={choiceHubStyles.skeletonGrid}>
-        {Array.from({ length: 6 }, (_, index) => (
-          <Skeleton key={index} className={choiceHubStyles.skeletonCard} />
-        ))}
-      </div>
-    </>
+    <div
+      className={choiceHubStyles.skeletonGrid}
+      aria-label="질문을 불러오는 중"
+      role="status"
+    >
+      {Array.from({ length: 4 }, (_, index) => (
+        <Skeleton key={index} className={choiceHubStyles.skeletonCard} />
+      ))}
+    </div>
   );
 }

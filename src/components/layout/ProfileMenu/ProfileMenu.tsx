@@ -86,7 +86,14 @@ export function ProfileMenu() {
               onClick={() => setOpen(false)}
               className={profileMenuStyles.action}
             >
-              <UserRound size={17} /> 내 선택
+              <UserRound size={17} /> 마이
+            </Link>
+            <Link
+              href="/settings"
+              onClick={() => setOpen(false)}
+              className={profileMenuStyles.action}
+            >
+              설정 및 정책
             </Link>
           </div>
           <button

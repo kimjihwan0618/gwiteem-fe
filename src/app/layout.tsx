@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Noto_Sans_KR } from "next/font/google";
+import localFont from "next/font/local";
 import { pageMetadata, siteDescription, siteName, siteUrl } from "@/lib/seo";
 import { QueryProvider } from "@/app/providers/QueryProvider";
 import { ToastProvider } from "@/components/ui/ToastProvider";
@@ -7,10 +7,11 @@ import { AuthProvider } from "@/components/domain/auth/AuthProvider";
 import { GoogleAnalytics } from "@/components/layout/GoogleAnalytics";
 import "./globals.css";
 
-const notoSansKr = Noto_Sans_KR({
-  subsets: ["latin"],
+const pretendard = localFont({
+  src: "../../public/fonts/PretendardVariable.woff2",
+  weight: "100 900",
   display: "swap",
-  variable: "--font-noto-sans-kr",
+  variable: "--font-pretendard",
 });
 
 export const metadata: Metadata = {
@@ -21,13 +22,13 @@ export const metadata: Metadata = {
   category: "community",
 };
 
-export const viewport: Viewport = { themeColor: "#f6f2e9" };
+export const viewport: Viewport = { themeColor: "#f8f9fb" };
 
 export default function RootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="ko" className={notoSansKr.variable}>
+    <html lang="ko" className={pretendard.variable}>
       <body>
         <QueryProvider>
           <ToastProvider>

@@ -1,11 +1,12 @@
 import { cva } from "class-variance-authority";
 
 export const buttonVariants = cva(
-  "focus-ring inline-flex items-center justify-center gap-2 rounded-sm font-bold transition duration-200 disabled:cursor-not-allowed disabled:opacity-55",
+  "focus-ring inline-flex items-center justify-center gap-2 rounded-xl font-medium transition duration-200 active:translate-y-px disabled:cursor-not-allowed disabled:bg-surface-subtle disabled:text-subtle disabled:opacity-70",
   {
     variants: {
       variant: {
-        primary: "bg-brand-700 text-white hover:bg-brand-800",
+        primary:
+          "bg-brand-600 text-white hover:bg-brand-700 active:bg-brand-800",
         danger: "bg-danger-500 text-white hover:bg-danger-700",
         secondary:
           "border border-border bg-surface text-ink-soft hover:bg-surface-muted",

@@ -17,7 +17,7 @@ export function pageMetadata(
     width: 1200,
     height: 630,
     type: "image/png",
-    alt: "귀뜸 — 오늘, 당신의 선택은?",
+    alt: "귀뜸 — 생각을 나누고, 좋은 곳을 잇다.",
   };
   return {
     title: { absolute: title },

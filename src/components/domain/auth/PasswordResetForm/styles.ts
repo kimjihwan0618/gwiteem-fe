@@ -2,11 +2,11 @@ export const passwordResetFormStyles = {
   root: "w-full max-w-[460px]",
   intro: "mb-7 text-center",
   title:
-    "text-[2rem] font-extrabold tracking-[-0.045em] text-ink sm:text-[2.25rem]",
+    "text-[2rem] font-semibold tracking-[-0.045em] text-ink sm:text-[2.25rem]",
   description: "mt-2 text-sm leading-6 text-muted sm:text-[0.9375rem]",
   form: "space-y-4",
   field: "block",
-  label: "mb-2 block text-sm font-bold text-ink-soft",
+  label: "mb-2 block text-sm font-semibold text-ink-soft",
   fieldControl: "relative",
   fieldIcon:
     "pointer-events-none absolute top-1/2 left-4 z-10 -translate-y-1/2 text-subtle",
@@ -17,7 +17,7 @@ export const passwordResetFormStyles = {
   actionButton: "h-12 min-w-[104px] px-3 whitespace-nowrap",
   verificationBlock: "rounded-xl bg-surface-muted p-3",
   timer:
-    "pointer-events-none absolute top-1/2 right-4 -translate-y-1/2 text-xs font-bold text-danger-700",
+    "pointer-events-none absolute top-1/2 right-4 -translate-y-1/2 text-xs font-semibold text-danger-700",
   expiredMessage: "mt-2 text-xs text-danger-700",
   verifiedMessage:
     "flex items-center gap-1.5 text-sm font-semibold text-success-700",

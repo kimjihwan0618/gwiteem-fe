@@ -12,5 +12,5 @@ export const cardVariants = cva(
 
 export const cardStyles = {
   header: "mb-4 flex items-center justify-between gap-3",
-  title: "text-xl font-bold tracking-[-0.03em]",
+  title: "text-xl font-semibold tracking-[-0.03em]",
 } as const;

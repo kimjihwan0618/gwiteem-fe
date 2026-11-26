@@ -122,8 +122,7 @@ export function MyChoicesView({
     <section className={choiceHubStyles.mineRoot}>
       <div className={choiceHubStyles.mineHeader}>
         <div>
-          <p className={choiceHubStyles.eyebrow}>나의 기록</p>
-          <h1 className={choiceHubStyles.title}>내 선택</h1>
+          <h2 className={choiceHubStyles.sectionTitle}>내 활동</h2>
         </div>
       </div>
       <div

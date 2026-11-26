@@ -1,29 +1,29 @@
 @import "tailwindcss";
 
 @theme {
-  --color-brand-50: #f8ece4;
-  --color-brand-100: #f6e8df;
-  --color-brand-200: #dfbbaa;
-  --color-brand-300: #ca8e73;
-  --color-brand-500: #b65335;
-  --color-brand-600: #a6462b;
-  --color-brand-700: #a84128;
-  --color-brand-800: #89351f;
-  --color-brand-900: #271b14;
+  --color-brand-50: #f0f4fc;
+  --color-brand-100: #e9effb;
+  --color-brand-200: #ccd7ef;
+  --color-brand-300: #9dafd8;
+  --color-brand-500: #627cbd;
+  --color-brand-600: #526db5;
+  --color-brand-700: #455fa2;
+  --color-brand-800: #364d87;
+  --color-brand-900: #27344f;
 
-  --color-ink: #241e18;
-  --color-ink-soft: #3b3028;
-  --color-muted: #756b60;
-  --color-subtle: #8b8073;
-  --color-faint: #aaa092;
+  --color-ink: #303744;
+  --color-ink-soft: #454d5c;
+  --color-muted: #687384;
+  --color-subtle: #748093;
+  --color-faint: #9da6b5;
 
-  --color-canvas: #f6f2e9;
-  --color-surface: #fffdf8;
-  --color-surface-muted: #f1ebdf;
-  --color-surface-subtle: #eee6d8;
-  --color-border: #d9cfc0;
-  --color-border-strong: #a99b88;
-  --color-border-subtle: #e8dfd1;
+  --color-canvas: #f8f9fb;
+  --color-surface: #ffffff;
+  --color-surface-muted: #f3f5f8;
+  --color-surface-subtle: #edf0f5;
+  --color-border: #e4e8ef;
+  --color-border-strong: #c8d0dd;
+  --color-border-subtle: #edf0f5;
 
   --color-success-50: #eaf7f0;
   --color-success-200: #bfe2d0;
@@ -48,15 +48,14 @@
   --color-social-google: #4285f4;
   --color-social-google-hover: #3367d6;
 
-  --radius-card: 0.25rem;
-  --shadow-card: none;
+  --radius-card: 1rem;
+  --shadow-card: 0 2px 8px rgb(39 52 79 / 2%);
 }
 
 @theme inline {
-  --font-sans:
-    var(--font-noto-sans-kr), "Apple SD Gothic Neo", Arial, sans-serif;
+  --font-sans: var(--font-pretendard), "Apple SD Gothic Neo", Arial, sans-serif;
   --font-editorial:
-    var(--font-noto-sans-kr), "Apple SD Gothic Neo", Arial, sans-serif;
+    var(--font-pretendard), "Apple SD Gothic Neo", Arial, sans-serif;
 }
 
 * {
@@ -73,6 +72,8 @@ body {
   background: var(--color-canvas);
   color: var(--color-ink);
   font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  line-height: 1.6;
 }
 
 button,
@@ -85,7 +86,7 @@ button {
 }
 
 .focus-ring:focus-visible {
-  outline: 3px solid rgb(168 65 40 / 35%);
+  outline: 3px solid var(--color-brand-500);
   outline-offset: 2px;
 }
 
@@ -210,4 +211,12 @@ button {
   .like-particles i {
     animation: none !important;
   }
+}
+
+button:disabled {
+  cursor: not-allowed;
+}
+::selection {
+  background: var(--color-brand-100);
+  color: var(--color-brand-800);
 }

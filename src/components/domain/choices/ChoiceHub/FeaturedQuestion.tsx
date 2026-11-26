@@ -1,7 +1,7 @@
 import { CommentCountButton } from "./CommentCountButton";
 import type { ChoiceQuestion } from "@/app/(page)/(home)/type";
 import { Badge } from "@/components/ui/Badge";
-import { ChevronRight, Users } from "lucide-react";
+import { Check, ChevronRight, Users } from "lucide-react";
 import { getQuestionOptions } from "./choice-utils";
 import { QuestionByline } from "./QuestionByline";
 import { LikeButton } from "./LikeButton";
@@ -58,7 +58,11 @@ export function FeaturedQuestion({
               <button
                 type="button"
                 key={option}
-                className={choiceHubStyles.featuredOption}
+                className={cn(
+                  choiceHubStyles.featuredOption,
+                  question.my_choice === option &&
+                    choiceHubStyles.featuredSelected,
+                )}
                 onClick={() => onOpen(question.id)}
                 aria-label={`${label}, 질문 참여하기`}
               >
@@ -66,6 +70,9 @@ export function FeaturedQuestion({
                 <span className={choiceHubStyles.featuredOptionText}>
                   {label}
                 </span>
+                {question.my_choice === option && (
+                  <Check size={16} aria-label="내 선택" />
+                )}
               </button>
             ))}
           </div>

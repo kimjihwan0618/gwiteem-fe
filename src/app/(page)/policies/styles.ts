@@ -1,0 +1,31 @@
+export const policyStyles = {
+  layout: "grid items-start gap-6 lg:grid-cols-[15rem_minmax(0,1fr)]",
+  aside: "rounded-2xl border border-border bg-surface p-5 lg:sticky lg:top-24",
+  contentsTitle: "mb-3 text-sm font-semibold text-ink",
+  contentsList: "grid gap-1",
+  contentsLink:
+    "focus-ring block rounded-lg px-2 py-2 text-xs leading-5 text-muted transition-colors hover:bg-brand-50 hover:text-brand-700",
+  article: "min-w-0 rounded-2xl border border-border bg-surface p-5 sm:p-9",
+  notice: "rounded-xl border border-brand-100 bg-brand-50 p-5",
+  noticeTitle: "text-sm font-semibold text-brand-700",
+  noticeText: "mt-2 text-sm leading-7 text-ink-soft",
+  metadata: "mt-3 flex flex-wrap gap-x-4 gap-y-1 text-xs leading-6 text-muted",
+  summary: "mt-6 text-base leading-8 font-medium text-ink",
+  section: "scroll-mt-28 border-b border-border-subtle py-7 last:border-0",
+  sectionTitle: "text-lg leading-7 font-semibold tracking-tight text-ink",
+  paragraph: "mt-3 text-sm leading-8 break-words text-ink-soft",
+  list: "mt-3 list-disc space-y-3 pl-5 text-sm leading-7 break-words text-ink-soft marker:text-brand-500",
+  tableWrap: "focus-ring mt-4 overflow-x-auto rounded-xl border border-border",
+  table: "w-full min-w-[35rem] border-collapse text-left text-xs leading-6",
+  tableCaption: "sr-only",
+  tableHead:
+    "border-b border-border bg-surface-muted px-4 py-3 font-semibold text-ink",
+  tableCell: "border-b border-border-subtle px-4 py-3 align-top text-ink-soft",
+  links: "mt-4 flex flex-wrap gap-x-5 gap-y-3",
+  link: "focus-ring rounded text-sm leading-6 break-all text-brand-700 underline underline-offset-4 hover:text-brand-600",
+  contact: "mt-7 rounded-xl bg-surface-muted p-5",
+  contactTitle: "text-sm font-semibold text-ink",
+  contactText: "mt-2 text-sm leading-7 text-muted",
+  topLink:
+    "focus-ring mt-5 inline-flex rounded text-xs text-muted underline underline-offset-4 hover:text-brand-700",
+} as const;

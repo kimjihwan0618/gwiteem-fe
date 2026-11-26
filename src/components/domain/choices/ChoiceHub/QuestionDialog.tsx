@@ -12,7 +12,7 @@ import { Badge } from "@/components/ui/Badge";
 import { Button, buttonVariants } from "@/components/ui/Button";
 import { Skeleton } from "@/components/ui/Skeleton";
 import { useToast } from "@/components/ui/ToastProvider";
-import { LogIn, Share2, X } from "lucide-react";
+import { Check, LogIn, Share2, X } from "lucide-react";
 import Link from "next/link";
 import { useState } from "react";
 import { getQuestionOptions, optionTones } from "./choice-utils";
@@ -228,6 +228,7 @@ export function QuestionDialog({
                       {getQuestionOptions(detail).map(({ option, label }) => (
                         <button
                           key={option}
+                          aria-pressed={selectedOption === option}
                           className={optionButtonVariants({
                             tone: optionTones[option],
                             selected: selectedOption === option,
@@ -244,6 +245,9 @@ export function QuestionDialog({
                           <span className={choiceHubStyles.optionText}>
                             {label}
                           </span>
+                          {selectedOption === option && (
+                            <Check size={18} aria-hidden="true" />
+                          )}
                         </button>
                       ))}
                     </div>

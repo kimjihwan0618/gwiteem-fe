@@ -1,9 +1,24 @@
+import Link from "next/link";
+import { siteFooterStyles as styles } from "./styles";
 export function SiteFooter() {
   return (
-    <footer className={siteFooterStyles.root}>
-      <span>© 2026 귀뜸. 오늘의 선택을 함께 나눠요.</span>
-      <span>이용약관 · 개인정보처리방침</span>
+    <footer className={styles.root}>
+      <div>
+        <span className={styles.brand}>귀뜸</span>
+        <p className={styles.description}>생각을 나누고, 좋은 곳을 잇다.</p>
+        <p className={styles.copyright}>© 2026 귀뜸</p>
+      </div>
+      <nav className={styles.links} aria-label="약관 및 정책">
+        <Link href="/policies/terms" className={styles.link}>
+          이용약관
+        </Link>
+        <Link href="/policies/privacy" className={styles.privacyLink}>
+          개인정보 처리방침
+        </Link>
+        <Link href="/policies/community" className={styles.link}>
+          서비스 운영정책
+        </Link>
+      </nav>
     </footer>
   );
 }
-import { siteFooterStyles } from "./styles";

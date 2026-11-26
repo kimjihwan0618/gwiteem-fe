@@ -32,8 +32,8 @@ export default function LoginPage() {
       <footer className={loginPageStyles.footer}>
         <span>© 2026 귀뜸</span>
         <nav className={loginPageStyles.footerLinks}>
-          <Link href="#">이용약관</Link>
-          <Link href="#">개인정보처리방침</Link>
+          <Link href="/policies/terms">이용약관</Link>
+          <Link href="/policies/privacy">개인정보 처리방침</Link>
         </nav>
       </footer>
     </main>
