@@ -1,7 +1,7 @@
 import { brandLogoStyles as styles } from "./styles";
 export function BrandLogo() {
   return (
-    <span className={styles.root} aria-label="귀뜸">
+    <span className={styles.root} aria-label="귀띔">
       <svg
         className={styles.mark}
         viewBox="0 0 40 44"
@@ -22,7 +22,7 @@ export function BrandLogo() {
           strokeLinecap="round"
         />
       </svg>
-      <span className={styles.wordmark}>귀뜸</span>
+      <span className={styles.wordmark}>귀띔</span>
     </span>
   );
 }

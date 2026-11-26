@@ -1,4 +1,5 @@
-import Link from "next/link";
+import { PageShell } from "@/components/layout/PageShell";
+import { pageMetadata } from "@/lib/seo";
 import {
   ArrowLeft,
   Bell,
@@ -7,12 +8,11 @@ import {
   ShieldCheck,
   UserRound,
 } from "lucide-react";
-import { PageShell } from "@/components/layout/PageShell";
-import { pageMetadata } from "@/lib/seo";
+import Link from "next/link";
 import { styles } from "./styles";
 export const metadata = pageMetadata(
-  "설정 | 귀뜸",
-  "귀뜸의 계정 설정과 약관 및 정책 안내",
+  "설정 | 귀띔",
+  "귀띔의 계정 설정과 약관 및 정책 안내",
   "/settings",
 );
 export default function SettingsPage() {
@@ -25,7 +25,7 @@ export default function SettingsPage() {
       <div className={styles.intro}>
         <h1 className={styles.title}>설정</h1>
         <p className={styles.description}>
-          나에게 맞는 귀뜸, 안심하고 나누는 이야기.
+          나에게 맞는 귀띔, 안심하고 나누는 이야기.
         </p>
       </div>
       <div className={styles.grid}>

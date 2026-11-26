@@ -1,9 +1,9 @@
 "use client";
 
+import { RegisterForm } from "@/components/domain/auth/RegisterForm";
+import { BrandLogo } from "@/components/ui/BrandLogo";
 import { ArrowLeft } from "lucide-react";
 import Link from "next/link";
-import { BrandLogo } from "@/components/ui/BrandLogo";
-import { RegisterForm } from "@/components/domain/auth/RegisterForm";
 import {
   useConfirmEmailVerificationCodeMutation,
   useNicknameAvailabilityMutation,
@@ -39,7 +39,7 @@ export default function RegisterPage() {
       </section>
 
       <footer className={registerPageStyles.footer}>
-        <span>© 2026 귀뜸</span>
+        <span>© 2026 귀띔</span>
         <nav className={registerPageStyles.footerLinks}>
           <Link href="/policies/terms">이용약관</Link>
           <Link href="/policies/privacy">개인정보 처리방침</Link>

@@ -1,10 +1,10 @@
-import type { Metadata, Viewport } from "next";
-import localFont from "next/font/local";
-import { pageMetadata, siteDescription, siteName, siteUrl } from "@/lib/seo";
 import { QueryProvider } from "@/app/providers/QueryProvider";
-import { ToastProvider } from "@/components/ui/ToastProvider";
 import { AuthProvider } from "@/components/domain/auth/AuthProvider";
 import { GoogleAnalytics } from "@/components/layout/GoogleAnalytics";
+import { ToastProvider } from "@/components/ui/ToastProvider";
+import { pageMetadata, siteDescription, siteName, siteUrl } from "@/lib/seo";
+import type { Metadata, Viewport } from "next";
+import localFont from "next/font/local";
 import "./globals.css";
 
 const pretendard = localFont({
@@ -15,7 +15,7 @@ const pretendard = localFont({
 });
 
 export const metadata: Metadata = {
-  ...pageMetadata("귀뜸 | 오늘, 당신의 선택은?", siteDescription, "/"),
+  ...pageMetadata("귀띔 | 오늘, 당신의 선택은?", siteDescription, "/"),
   metadataBase: new URL(siteUrl),
   applicationName: siteName,
   formatDetection: { telephone: false, address: false, email: false },

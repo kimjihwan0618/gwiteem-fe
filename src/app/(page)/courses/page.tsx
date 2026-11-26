@@ -1,4 +1,6 @@
-import Link from "next/link";
+import { PageShell } from "@/components/layout/PageShell";
+import { buttonVariants } from "@/components/ui/Button";
+import { pageMetadata } from "@/lib/seo";
 import {
   ArrowUpRight,
   Clock3,
@@ -8,15 +10,13 @@ import {
   Plus,
   Search,
 } from "lucide-react";
-import { PageShell } from "@/components/layout/PageShell";
-import { buttonVariants } from "@/components/ui/Button";
-import { pageMetadata } from "@/lib/seo";
+import Link from "next/link";
 import { CourseMap } from "./CourseMap";
-import { coursePreviews } from "./type";
 import { courseChip, styles } from "./styles";
+import { coursePreviews } from "./type";
 export const metadata = pageMetadata(
-  "발걸음 | 귀뜸",
-  "좋은 장소를 엮어 나누는 나만의 코스. 귀뜸 발걸음의 화면을 미리 만나보세요.",
+  "발걸음 | 귀띔",
+  "좋은 장소를 엮어 나누는 나만의 코스. 귀띔 발걸음의 화면을 미리 만나보세요.",
   "/courses",
 );
 export default function CoursesPage() {

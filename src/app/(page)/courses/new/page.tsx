@@ -1,12 +1,12 @@
-import Link from "next/link";
-import { ArrowLeft, GripVertical, Info, Plus } from "lucide-react";
 import { PageShell } from "@/components/layout/PageShell";
 import { Button } from "@/components/ui/Button";
 import { pageMetadata } from "@/lib/seo";
+import { ArrowLeft, GripVertical, Info, Plus } from "lucide-react";
+import Link from "next/link";
 import { CourseMap } from "../CourseMap";
 import { styles } from "../styles";
 export const metadata = pageMetadata(
-  "코스 작성 미리보기 | 발걸음 | 귀뜸",
+  "코스 작성 미리보기 | 발걸음 | 귀띔",
   "나만의 코스를 만드는 발걸음 작성 화면 디자인 미리보기",
   "/courses/new",
 );

@@ -1,13 +1,10 @@
 "use client";
 
-import { Comments } from "./Comments";
-import { commentStyles, commentIndicator } from "./Comments.styles";
-import { QuestionByline } from "./QuestionByline";
-import type { CommentsState } from "@/app/(page)/(home)/type/comments";
 import type {
   ChoiceOption,
   ChoiceQuestionDetail,
 } from "@/app/(page)/(home)/type";
+import type { CommentsState } from "@/app/(page)/(home)/type/comments";
 import { Badge } from "@/components/ui/Badge";
 import { Button, buttonVariants } from "@/components/ui/Button";
 import { Skeleton } from "@/components/ui/Skeleton";
@@ -16,8 +13,11 @@ import { Check, LogIn, Share2, X } from "lucide-react";
 import Link from "next/link";
 import { useState } from "react";
 import { getQuestionOptions, optionTones } from "./choice-utils";
-import { ResultView } from "./ResultView";
+import { Comments } from "./Comments";
+import { commentIndicator, commentStyles } from "./Comments.styles";
 import { LikeButton } from "./LikeButton";
+import { QuestionByline } from "./QuestionByline";
+import { ResultView } from "./ResultView";
 import {
   choiceHubStyles,
   optionButtonVariants,
@@ -86,7 +86,7 @@ export function QuestionDialog({
       .join("\n");
     const text = `${detail.title}\n${optionText}`;
     const url = `${window.location.origin}/?question=${detail.id}`;
-    const shareData: ShareData = { title: "귀뜸 질문", text, url };
+    const shareData: ShareData = { title: "귀띔 질문", text, url };
     const canUseSystemShare =
       typeof navigator.share === "function" &&
       (typeof navigator.canShare !== "function" ||

@@ -1,12 +1,12 @@
+import { PageShell } from "@/components/layout/PageShell";
+import { cn } from "@/lib/cn";
+import { pageMetadata } from "@/lib/seo";
+import { ArrowLeft } from "lucide-react";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ArrowLeft } from "lucide-react";
-import { PageShell } from "@/components/layout/PageShell";
-import { pageMetadata } from "@/lib/seo";
-import { cn } from "@/lib/cn";
 import { styles } from "../../settings/styles";
-import { policies, policyOperator } from "../type";
 import { policyStyles } from "../styles";
+import { policies, policyOperator } from "../type";
 type Props = { params: Promise<{ slug: string }> };
 export function generateStaticParams() {
   return policies.map(({ slug }) => ({ slug }));
@@ -15,8 +15,8 @@ export async function generateMetadata({ params }: Props) {
   const { slug } = await params;
   const policy = policies.find((item) => item.slug === slug);
   return pageMetadata(
-    `${policy?.title ?? "정책"} | 귀뜸`,
-    policy?.description ?? "귀뜸 약관 및 정책 안내",
+    `${policy?.title ?? "정책"} | 귀띔`,
+    policy?.description ?? "귀띔 약관 및 정책 안내",
     `/policies/${slug}`,
   );
 }

@@ -1,7 +1,5 @@
 "use client";
 
-import type { ChoiceCategoryItem } from "@/app/(page)/type/choice-categories";
-import type { CommentsState } from "@/app/(page)/(home)/type/comments";
 import type {
   ChoiceCategory,
   ChoiceOption,
@@ -11,24 +9,25 @@ import type {
   MyChoice,
   MyLikedQuestion,
 } from "@/app/(page)/(home)/type";
+import type { CommentsState } from "@/app/(page)/(home)/type/comments";
+import type { ChoiceCategoryItem } from "@/app/(page)/type/choice-categories";
 import { AppHeader } from "@/components/layout/AppHeader";
 import { SiteFooter } from "@/components/layout/SiteFooter";
+import { Button, buttonVariants } from "@/components/ui/Button";
+import { ArrowUpRight, Footprints, Plus, Settings } from "lucide-react";
 import Link from "next/link";
-import { Plus, ArrowUpRight, Footprints, Settings } from "lucide-react";
-import { buttonVariants } from "@/components/ui/Button";
-import { Button } from "@/components/ui/Button";
 
-import { QuestionListMore, type QuestionPagination } from "./QuestionListMore";
+import { cn } from "@/lib/cn";
 import { ChoiceSkeleton } from "./ChoiceSkeleton";
-import { SearchLoading } from "./SearchLoading";
 import { MyChoicesView } from "./MyChoicesView";
 import { QuestionCard } from "./QuestionCard";
 import { QuestionDialog } from "./QuestionDialog";
 import { QuestionFilterBar } from "./QuestionFilterBar";
-import { choiceHubStyles } from "./styles";
+import { QuestionListMore, type QuestionPagination } from "./QuestionListMore";
 import { refreshStyles } from "./Refresh.styles";
+import { SearchLoading } from "./SearchLoading";
 import { editorialStyles } from "./editorial.styles";
-import { cn } from "@/lib/cn";
+import { choiceHubStyles } from "./styles";
 
 interface ChoiceHubProps {
   categoryItems: ChoiceCategoryItem[];
@@ -138,7 +137,7 @@ export function ChoiceHub(props: ChoiceHubProps) {
               <div>
                 <p className={refreshStyles.eyebrow}>속마음</p>
                 <h1 className={choiceHubStyles.pageHeading}>
-                  당신의 생각을 귀뜸해 주세요
+                  당신의 생각을 귀띔해 주세요
                 </h1>
                 <p className={choiceHubStyles.subtitle}>
                   가볍게 고르고, 서로의 생각을 나눠요.
@@ -155,7 +154,7 @@ export function ChoiceHub(props: ChoiceHubProps) {
                 className={cn(
                   editorialStyles.category,
                   props.activeCategories.length === 0 &&
-                    editorialStyles.categoryActive,
+                  editorialStyles.categoryActive,
                 )}
               >
                 전체
@@ -168,7 +167,7 @@ export function ChoiceHub(props: ChoiceHubProps) {
                   className={cn(
                     editorialStyles.category,
                     props.activeCategories.includes(item.code) &&
-                      editorialStyles.categoryActive,
+                    editorialStyles.categoryActive,
                   )}
                 >
                   {item.label}
@@ -267,7 +266,7 @@ export function ChoiceHub(props: ChoiceHubProps) {
               </div>
               <div className={refreshStyles.sidebar}>
                 <section className={refreshStyles.daily}>
-                  <p className={refreshStyles.eyebrow}>오늘의 귀뜸</p>
+                  <p className={refreshStyles.eyebrow}>오늘의 귀띔</p>
                   {dailyQuestion ? (
                     <>
                       <h2>
@@ -315,7 +314,7 @@ export function ChoiceHub(props: ChoiceHubProps) {
                   <div className={refreshStyles.asideIcon}>
                     <Footprints size={23} />
                   </div>
-                  <p className={refreshStyles.eyebrow}>새롭게 만날 귀뜸</p>
+                  <p className={refreshStyles.eyebrow}>새롭게 만날 귀띔</p>
                   <h2 className={refreshStyles.asideTitle}>
                     생각을 나누고,
                     <br />

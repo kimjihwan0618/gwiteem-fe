@@ -1,12 +1,12 @@
-import Link from "next/link";
-import { notFound } from "next/navigation";
-import { ArrowLeft, Bookmark, Info } from "lucide-react";
 import { PageShell } from "@/components/layout/PageShell";
 import { Button } from "@/components/ui/Button";
 import { pageMetadata } from "@/lib/seo";
-import { coursePreviews } from "../type";
+import { ArrowLeft, Bookmark, Info } from "lucide-react";
+import Link from "next/link";
+import { notFound } from "next/navigation";
 import { CourseMap } from "../CourseMap";
-import { styles, courseChip } from "../styles";
+import { courseChip, styles } from "../styles";
+import { coursePreviews } from "../type";
 type Props = { params: Promise<{ slug: string }> };
 export function generateStaticParams() {
   return coursePreviews.map(({ slug }) => ({ slug }));
@@ -15,7 +15,7 @@ export async function generateMetadata({ params }: Props) {
   const { slug } = await params;
   const course = coursePreviews.find((item) => item.slug === slug);
   return pageMetadata(
-    `${course?.title ?? "코스"} | 발걸음 | 귀뜸`,
+    `${course?.title ?? "코스"} | 발걸음 | 귀띔`,
     "발걸음 코스 상세 디자인 미리보기",
     `/courses/${slug}`,
   );
