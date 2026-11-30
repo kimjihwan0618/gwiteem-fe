@@ -19,7 +19,7 @@ export function CommentCountButton({
       }}
     >
       <MessageCircle size={15} />
-      {count.toLocaleString()}
+      <span className={commentStyles.count}>{count.toLocaleString()}개</span>
     </button>
   );
 }

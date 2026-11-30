@@ -54,7 +54,9 @@ export function CourseEditor({ initial }: { initial?: Course }) {
   const router = useRouter();
   const toast = useToast();
   const mutation = useCourseMutation();
-  const [form, setForm] = useState<CourseWrite>(() =>
+  const [form, setForm] = useState<
+    Omit<CourseWrite, "places"> & { places: CoursePlace[] }
+  >(() =>
     initial
       ? { ...initial, revision: initial.revision }
       : {
@@ -166,59 +168,6 @@ export function CourseEditor({ initial }: { initial?: Course }) {
             disabled={mutation.isPending || photoPending}
           >
             <legend className={styles.sectionTitle}>코스 소개</legend>
-            <div className={styles.stack}>
-              <CourseCover
-                title="코스 대표 사진"
-                src={
-                  form.cover_image === null
-                    ? undefined
-                    : (form.cover_image ??
-                      (initial?.has_photo
-                        ? `/api/courses/${initial.id}/photo?v=${initial.revision}`
-                        : undefined))
-                }
-              />
-              <label className={styles.label}>
-                대표 사진 (선택)
-                <input
-                  className={styles.input}
-                  type="file"
-                  accept="image/jpeg,image/png,image/webp"
-                  onChange={async (event) => {
-                    const file = event.target.files?.[0];
-                    event.target.value = "";
-                    if (!file) return;
-                    setPhotoPending(true);
-                    try {
-                      update({ cover_image: await prepareCoursePhoto(file) });
-                    } catch (error) {
-                      toast.error(
-                        error instanceof Error
-                          ? error.message
-                          : "사진을 처리하지 못했어요.",
-                      );
-                    } finally {
-                      setPhotoPending(false);
-                    }
-                  }}
-                />
-              </label>
-              <p className={styles.small}>
-                {photoPending
-                  ? "사진을 준비하고 있어요…"
-                  : "JPG·PNG·WebP, 최대 10MB"}
-              </p>
-              {(form.cover_image ||
-                (initial?.has_photo && form.cover_image !== null)) && (
-                <Button
-                  variant="ghost"
-                  onClick={() => update({ cover_image: null })}
-                >
-                  사진 삭제
-                </Button>
-              )}
-            </div>
-
             <label className={styles.label}>
               코스 제목
               <input
@@ -330,6 +279,7 @@ export function CourseEditor({ initial }: { initial?: Course }) {
                     variant="secondary"
                     disabled={
                       mutation.isPending ||
+                      photoPending ||
                       form.places.length >= 8 ||
                       form.places.some((place) => place.provider_id === p.id)
                     }
@@ -375,7 +325,9 @@ export function CourseEditor({ initial }: { initial?: Course }) {
                     <div className={styles.actions}>
                       <Button
                         variant="ghost"
-                        disabled={index === 0 || mutation.isPending}
+                        disabled={
+                          index === 0 || mutation.isPending || photoPending
+                        }
                         aria-label={`${p.name} 위로 이동`}
                         onClick={() => move(index, -1)}
                       >
@@ -384,7 +336,9 @@ export function CourseEditor({ initial }: { initial?: Course }) {
                       <Button
                         variant="ghost"
                         disabled={
-                          index === form.places.length - 1 || mutation.isPending
+                          index === form.places.length - 1 ||
+                          mutation.isPending ||
+                          photoPending
                         }
                         aria-label={`${p.name} 아래로 이동`}
                         onClick={() => move(index, 1)}
@@ -407,6 +361,59 @@ export function CourseEditor({ initial }: { initial?: Course }) {
                     </div>
                   </div>
                   <PlaceInformation place={p} />
+                  {(p.photo || (p.has_photo && p.photo !== null)) && (
+                    <CourseCover
+                      title={`${p.name} 사진`}
+                      src={
+                        p.photo ??
+                        (initial
+                          ? `/api/courses/${initial.id}/places/${initial.places.findIndex((place) => place.provider_id === p.provider_id)}/photo?v=${initial.revision}`
+                          : undefined)
+                      }
+                    />
+                  )}
+                  <label className={styles.label}>
+                    장소 사진 (선택)
+                    <input
+                      className={styles.input}
+                      type="file"
+                      accept="image/jpeg,image/png,image/webp"
+                      disabled={mutation.isPending || photoPending}
+                      onChange={async (event) => {
+                        const file = event.target.files?.[0];
+                        event.target.value = "";
+                        if (!file) return;
+                        setPhotoPending(true);
+                        try {
+                          changePlace(index, {
+                            photo: await prepareCoursePhoto(file),
+                          });
+                        } catch (error) {
+                          toast.error(
+                            error instanceof Error
+                              ? error.message
+                              : "사진을 처리하지 못했어요.",
+                          );
+                        } finally {
+                          setPhotoPending(false);
+                        }
+                      }}
+                    />
+                  </label>
+                  <p className={styles.small}>
+                    {photoPending
+                      ? "사진을 준비하고 있어요…"
+                      : "JPG·PNG·WebP, 최대 10MB · 장소당 1장"}
+                  </p>
+                  {(p.photo || (p.has_photo && p.photo !== null)) && (
+                    <Button
+                      variant="ghost"
+                      disabled={mutation.isPending || photoPending}
+                      onClick={() => changePlace(index, { photo: null })}
+                    >
+                      사진 삭제
+                    </Button>
+                  )}
                   <label className={styles.label}>
                     이 장소의 팁
                     <textarea

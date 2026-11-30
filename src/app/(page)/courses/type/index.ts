@@ -7,10 +7,11 @@ export const placeSchema = z.object({
   latitude: z.number().min(-90).max(90),
   longitude: z.number().min(-180).max(180),
   note: z.string().trim().max(1000),
+  photo: z.string().max(700000).nullable().optional(),
+  has_photo: z.boolean().optional(),
 });
 export const courseWriteSchema = z
   .object({
-    cover_image: z.string().max(700000).nullable().optional(),
     title: z.string().trim().min(1, "코스 제목을 입력해 주세요.").max(100),
     description: z.string().trim().max(5000),
     region: z.string().trim().max(80),
@@ -19,7 +20,7 @@ export const courseWriteSchema = z
     budget: z.string().trim().max(80),
     status: z.enum(["draft", "published"]),
     places: z
-      .array(placeSchema)
+      .array(placeSchema.omit({ has_photo: true }))
       .max(8, "장소는 최대 8곳까지 추가할 수 있어요."),
     revision: z.number().int().positive().optional(),
   })

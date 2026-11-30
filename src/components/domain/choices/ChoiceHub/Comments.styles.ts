@@ -39,6 +39,7 @@ export const commentStyles = {
   state: "py-10 text-center text-sm text-muted",
   skeleton: "my-5 h-16 w-full",
   more: "mt-3 flex justify-center",
+  count: "text-xs font-normal tabular-nums text-muted",
   countButton:
     "inline-flex items-center gap-1 rounded-lg px-2 py-1 text-xs text-muted transition-colors hover:bg-surface-muted hover:text-brand-700 focus-visible:outline-2 focus-visible:outline-brand-500",
 };

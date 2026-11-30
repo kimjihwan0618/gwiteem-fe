@@ -2,52 +2,61 @@
 import { useQuery } from "@tanstack/react-query";
 import { z } from "zod";
 import type { KakaoSDK } from "../type/kakao";
+import { apiClient } from "@/lib/api/client";
 import { queryKeys } from "@/lib/query-keys";
 
 let loading: Promise<KakaoSDK> | undefined;
 function loadMap(): Promise<KakaoSDK> {
   if (loading) return loading;
-  loading = new Promise<KakaoSDK>((resolve, reject) => {
-    const key =
-      process.env.NEXT_PUBLIC_KAKAO_MAP_JS_KEY?.trim() ||
-      process.env.NEXT_PUBLIC_KAKAO_MAP_KEY?.trim();
-    if (!key) {
-      reject(
-        new Error(
-          "지도 연결을 준비 중이에요. 코스와 댓글은 계속 볼 수 있어요.",
-        ),
-      );
-      return;
-    }
-    const script = document.createElement("script");
-    const timer = window.setTimeout(() => {
-      script.remove();
-      reject(new Error("지도를 불러오지 못했어요. 연결 상태를 확인해 주세요."));
-    }, 15000);
-    script.src = `https://dapi.kakao.com/v2/maps/sdk.js?appkey=${encodeURIComponent(key)}&autoload=false&libraries=services`;
-    script.async = true;
-    script.onload = () => {
-      if (!window.kakao) {
-        clearTimeout(timer);
-        script.remove();
-        reject(new Error("지도 사용 설정을 확인해 주세요."));
-        return;
-      }
-      window.kakao.maps.load(() => {
-        clearTimeout(timer);
-        if (window.kakao) resolve(window.kakao);
-      });
-    };
-    script.onerror = () => {
-      clearTimeout(timer);
-      script.remove();
-      reject(new Error("지도에 연결할 수 없어요. 다시 시도해 주세요."));
-    };
-    document.head.appendChild(script);
-  }).catch((error: unknown) => {
-    loading = undefined;
-    throw error;
-  });
+  loading = apiClient(
+    "/api/courses/map-config",
+    z.object({ javascriptKey: z.string() }),
+  )
+    .then(
+      ({ data }) =>
+        new Promise<KakaoSDK>((resolve, reject) => {
+          const key = data.javascriptKey;
+          if (!key) {
+            reject(
+              new Error(
+                "지도 연결을 준비 중이에요. 코스와 댓글은 계속 볼 수 있어요.",
+              ),
+            );
+            return;
+          }
+          const script = document.createElement("script");
+          const timer = window.setTimeout(() => {
+            script.remove();
+            reject(
+              new Error("지도를 불러오지 못했어요. 연결 상태를 확인해 주세요."),
+            );
+          }, 15000);
+          script.src = `https://dapi.kakao.com/v2/maps/sdk.js?appkey=${encodeURIComponent(key)}&autoload=false&libraries=services`;
+          script.async = true;
+          script.onload = () => {
+            if (!window.kakao) {
+              clearTimeout(timer);
+              script.remove();
+              reject(new Error("지도 사용 설정을 확인해 주세요."));
+              return;
+            }
+            window.kakao.maps.load(() => {
+              clearTimeout(timer);
+              if (window.kakao) resolve(window.kakao);
+            });
+          };
+          script.onerror = () => {
+            clearTimeout(timer);
+            script.remove();
+            reject(new Error("지도에 연결할 수 없어요. 다시 시도해 주세요."));
+          };
+          document.head.appendChild(script);
+        }),
+    )
+    .catch((error: unknown) => {
+      loading = undefined;
+      throw error;
+    });
   return loading;
 }
 export function useMapSDK() {

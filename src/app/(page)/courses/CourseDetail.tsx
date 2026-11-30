@@ -101,12 +101,6 @@ export function CourseDetail({ id }: { id: number }) {
               </div>
             )}
           </header>
-          {course.has_photo && (
-            <CourseCover
-              src={`/api/courses/${course.id}/photo?v=${course.revision}`}
-              title={course.title}
-            />
-          )}
           {course.description && (
             <p className={styles.text}>{course.description}</p>
           )}
@@ -202,6 +196,12 @@ export function CourseDetail({ id }: { id: number }) {
                       </div>
                     </button>
                     <PlaceInformation place={place} />
+                    {place.has_photo && (
+                      <CourseCover
+                        title={`${place.name} 사진`}
+                        src={`/api/courses/${course.id}/places/${index}/photo?v=${course.revision}`}
+                      />
+                    )}
                   </li>
                 ))}
               </ol>

@@ -202,7 +202,13 @@ export function QuestionDialog({
                 className={commentStyles.tab}
                 onClick={() => setActiveTab("comments")}
               >
-                댓글 {comments.totalCount ?? detail.comment_count}
+                댓글{" "}
+                <span className={commentStyles.count}>
+                  {(
+                    comments.totalCount ?? detail.comment_count
+                  ).toLocaleString()}
+                  개
+                </span>
               </button>
               <span className={commentIndicator({ tab: activeTab })} />
             </div>

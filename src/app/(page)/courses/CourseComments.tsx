@@ -210,7 +210,10 @@ export function CourseComments({ courseId }: { courseId: number }) {
   return (
     <section className={styles.form}>
       <h2 className={styles.sectionTitle}>
-        함께 나누는 이야기 · {query.data?.pages[0].data.total_count ?? 0}
+        함께 나누는 이야기{" "}
+        <span className={styles.commentCount}>
+          {(query.data?.pages[0].data.total_count ?? 0).toLocaleString()}개
+        </span>
       </h2>
       {user ? (
         <CommentForm courseId={courseId} />

@@ -10,7 +10,7 @@ type Context = { params: Promise<{ path?: string[] }> };
 async function proxy(request: Request, { params }: Context) {
   const path = (await params).path?.join("/") ?? "";
   if (
-    !/^(?:\d+(?:\/photo|\/reactions\/(?:like|bookmark)|\/comments(?:\/\d+(?:\/like)?)?)?)?$/.test(
+    !/^(?:\d+(?:\/photo|\/places\/\d+\/photo|\/reactions\/(?:like|bookmark)|\/comments(?:\/\d+(?:\/like)?)?)?)?$/.test(
       path,
     )
   )
@@ -38,7 +38,7 @@ async function proxy(request: Request, { params }: Context) {
     const body = ["POST", "PUT", "PATCH"].includes(request.method)
       ? await request.text()
       : undefined;
-    if (body && body.length > 800000)
+    if (body && body.length > 5800000)
       return NextResponse.json(
         { success: false, error: { message: "입력 내용이 너무 큽니다." } },
         { status: 413 },
@@ -54,7 +54,7 @@ async function proxy(request: Request, { params }: Context) {
         },
         body: body || undefined,
         cache: "no-store",
-        signal: AbortSignal.any([request.signal, AbortSignal.timeout(20000)]),
+        signal: AbortSignal.any([request.signal, AbortSignal.timeout(120000)]),
       },
     );
     if (response.status === 422)
