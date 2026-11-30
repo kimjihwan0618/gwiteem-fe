@@ -1,4 +1,16 @@
 export const queryKeys = {
+  courses: {
+    directions: (params: string) => ["course-directions", params] as const,
+    map: ["kakao-map-sdk"] as const,
+    places: (query: string) => ["kakao-place-search", query] as const,
+    all: ["courses"] as const,
+    list: (q: string, purpose: string, scope: string, userId: string | null) =>
+      ["courses", "list", q, purpose, scope, userId] as const,
+    detail: (id: number, userId: string | null) =>
+      ["courses", "detail", id, userId] as const,
+    comments: (id: number, userId: string | null) =>
+      ["courses", "comments", id, userId] as const,
+  },
   auth: {
     all: ["auth"] as const,
     session: () => [...queryKeys.auth.all, "session"] as const,

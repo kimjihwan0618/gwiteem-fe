@@ -102,10 +102,10 @@ export function MyChoicesView({
       <div className={choiceHubStyles.state}>
         <div>
           <p className={choiceHubStyles.stateTitle}>
-            로그인하면 선택 기록을 모아볼 수 있어요.
+            로그인하면 내 활동과 코스를 모아볼 수 있어요.
           </p>
           <p className={choiceHubStyles.stateDescription}>
-            비로그인 상태에서도 질문 참여와 결과 확인은 가능합니다.
+            내 코스와 저장한 코스, 질문 참여 기록을 이곳에서 확인하세요.
           </p>
           <Link
             href="/login"
@@ -122,7 +122,7 @@ export function MyChoicesView({
     <section className={choiceHubStyles.mineRoot}>
       <div className={choiceHubStyles.mineHeader}>
         <div>
-          <h2 className={choiceHubStyles.sectionTitle}>내 활동</h2>
+          <h2 className={choiceHubStyles.sectionTitle}>내 속마음</h2>
         </div>
       </div>
       <div

@@ -20,6 +20,7 @@ import Link from "next/link";
 import { cn } from "@/lib/cn";
 import { ChoiceSkeleton } from "./ChoiceSkeleton";
 import { MyChoicesView } from "./MyChoicesView";
+import { MyCoursesPanel } from "@/app/(page)/courses/MyCoursesPanel";
 import { QuestionCard } from "./QuestionCard";
 import { QuestionDialog } from "./QuestionDialog";
 import { QuestionFilterBar } from "./QuestionFilterBar";
@@ -93,7 +94,7 @@ export function ChoiceHub(props: ChoiceHubProps) {
                 <p className={refreshStyles.eyebrow}>MY GWITEEM</p>
                 <h1 className={choiceHubStyles.pageHeading}>마이</h1>
                 <p className={choiceHubStyles.subtitle}>
-                  내가 남기고 모아둔 이야기
+                  내가 남긴 이야기와 모아둔 코스
                 </p>
               </div>
               <Link href="/settings" className={refreshStyles.settings}>
@@ -101,6 +102,7 @@ export function ChoiceHub(props: ChoiceHubProps) {
                 설정
               </Link>
             </div>
+            {props.isLoggedIn && <MyCoursesPanel />}
             <MyChoicesView
               createdItems={props.createdQuestions}
               createdPagination={props.createdPagination}
@@ -154,7 +156,7 @@ export function ChoiceHub(props: ChoiceHubProps) {
                 className={cn(
                   editorialStyles.category,
                   props.activeCategories.length === 0 &&
-                  editorialStyles.categoryActive,
+                    editorialStyles.categoryActive,
                 )}
               >
                 전체
@@ -167,7 +169,7 @@ export function ChoiceHub(props: ChoiceHubProps) {
                   className={cn(
                     editorialStyles.category,
                     props.activeCategories.includes(item.code) &&
-                    editorialStyles.categoryActive,
+                      editorialStyles.categoryActive,
                   )}
                 >
                   {item.label}

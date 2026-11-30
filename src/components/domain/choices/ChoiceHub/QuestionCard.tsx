@@ -25,6 +25,13 @@ export function QuestionCard({
 }: QuestionCardProps) {
   return (
     <article className={styles.root}>
+      <button
+        type="button"
+        className={styles.open}
+        aria-label={question.title}
+        aria-haspopup="dialog"
+        onClick={() => onOpen(question.id)}
+      />
       <div className={styles.top}>
         <Badge>
           {question.is_daily ? "오늘의 질문 · " : ""}
@@ -37,27 +44,21 @@ export function QuestionCard({
           </span>
         )}
       </div>
-      <h3 className={styles.heading}>
-        <button className={styles.title} onClick={() => onOpen(question.id)}>
-          {question.title}
-        </button>
-      </h3>
+      <h3 className={styles.heading}>{question.title}</h3>
       <div className={styles.options}>
         {getQuestionOptions(question).map(({ option, label }) => (
-          <button
+          <div
             key={option}
             className={cardOptionVariants({
               selected: question.my_choice === option,
             })}
-            onClick={() => onOpen(question.id)}
-            aria-label={label + ", 질문 보기"}
           >
             <span className={styles.letter}>{option}</span>
             <span className={styles.optionText}>{label}</span>
             {question.my_choice === option && (
               <Check size={16} className={styles.check} />
             )}
-          </button>
+          </div>
         ))}
       </div>
       <div className={styles.footer}>
