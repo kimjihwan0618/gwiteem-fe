@@ -155,4 +155,4 @@ npm run build
 npm run start
 ```
 
-NAS 배포에는 저장소의 최신 `package.json`이 포함됩니다. 이름·버전·의존성·기존 스크립트는 유지하고 `start`만 standalone 실행용 `HOSTNAME=0.0.0.0 PORT=6812 node server.js`로 설정합니다. NAS 파일 교체 시 `package.json`도 백업 후 갱신합니다. 빌드·린트용 소스와 도구가 모두 포함되는 패키지는 아니므로 해당 명령은 개발 환경이나 CI에서 실행합니다.
+NAS 배포에는 저장소의 최신 `package.json`이 포함됩니다. 이름·버전·의존성·기존 스크립트는 유지하고 `start`만 standalone 실행용 `HOSTNAME=0.0.0.0 PORT=2057 node server.js`로 설정합니다. NAS 파일 교체 시 `package.json`도 백업 후 갱신합니다. 빌드·린트용 소스와 도구가 모두 포함되는 패키지는 아니므로 해당 명령은 개발 환경이나 CI에서 실행합니다.

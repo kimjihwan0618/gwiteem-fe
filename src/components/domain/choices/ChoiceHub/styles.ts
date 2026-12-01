@@ -151,11 +151,6 @@ export const choiceHubStyles = {
   voted: "inline-flex items-center gap-1 text-success-700",
   arrow: "text-brand-600 transition-transform group-hover:translate-x-1",
   participantIcon: "mr-1 inline",
-  likeButton:
-    "focus-ring relative inline-flex min-h-9 items-center gap-1.5 rounded-full border border-border bg-surface px-3 py-1.5 text-xs font-semibold text-muted shadow-sm transition-[color,background-color,border-color,transform] hover:border-danger-200 hover:bg-danger-50 hover:text-danger-700 active:scale-95 disabled:cursor-wait disabled:opacity-70",
-  likeButtonActive: "border-danger-200 bg-danger-50 text-danger-700",
-  likeButtonCompact: "min-h-8 px-2.5 py-1",
-  likeIconWrap: "relative grid place-items-center",
   moreRow: "mt-6 flex justify-center",
   state:
     "grid min-h-72 place-items-center rounded-card border border-border bg-surface p-8 text-center shadow-card",

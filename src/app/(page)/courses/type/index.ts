@@ -69,6 +69,7 @@ export const courseCommentSchema = z.object({
   id: z.number(),
   parent_id: z.number().nullable(),
   author_name: z.string(),
+  avatar_url: z.string().nullable().optional(),
   is_mine: z.boolean(),
   content: z.string(),
   created_at: z.string(),

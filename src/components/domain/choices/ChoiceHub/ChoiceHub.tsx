@@ -12,6 +12,7 @@ import type {
 import type { CommentsState } from "@/app/(page)/(home)/type/comments";
 import type { ChoiceCategoryItem } from "@/app/(page)/type/choice-categories";
 import { AppHeader } from "@/components/layout/AppHeader";
+import { ScrollToTop } from "@/components/ui/ScrollToTop";
 import { SiteFooter } from "@/components/layout/SiteFooter";
 import { Button, buttonVariants } from "@/components/ui/Button";
 import { ArrowUpRight, Footprints, Plus, Settings } from "lucide-react";
@@ -341,6 +342,8 @@ export function ChoiceHub(props: ChoiceHubProps) {
         )}
       </main>
       <SiteFooter />
+      {props.activeView === "questions" &&
+        props.selectedQuestionId === null && <ScrollToTop />}
       {props.selectedQuestionId !== null && (
         <QuestionDialog
           key={`${props.selectedQuestionId}-${props.detail?.result ? "result" : "choice"}`}

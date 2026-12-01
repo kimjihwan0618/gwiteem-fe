@@ -2,10 +2,11 @@
 import { useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { Bookmark, Heart, Share2 } from "lucide-react";
+import { Share2 } from "lucide-react";
 import { useAuth } from "@/components/domain/auth/AuthProvider";
 import { PageShell } from "@/components/layout/PageShell";
 import { Button, buttonVariants } from "@/components/ui/Button";
+import { ReactionButton } from "@/components/ui/ReactionButton";
 import { ConfirmDialog } from "@/components/ui/ConfirmDialog";
 import { useToast } from "@/components/ui/ToastProvider";
 import { useCourse, useCourseMutation } from "./hooks";
@@ -106,52 +107,39 @@ export function CourseDetail({ id }: { id: number }) {
           )}
           {course.status === "published" && (
             <div className={styles.actions}>
-              {user ? (
-                <>
-                  <Button
-                    variant={course.is_liked ? "primary" : "secondary"}
-                    aria-pressed={course.is_liked}
-                    isPending={mutation.isPending}
-                    onClick={() =>
-                      mutation.mutate({
-                        path: `/${id}/reactions/like`,
-                        method: course.is_liked ? "DELETE" : "PUT",
-                      })
-                    }
-                  >
-                    <Heart size={17} /> 좋아요 {course.like_count}
-                  </Button>
-                  <Button
-                    variant={course.is_saved ? "primary" : "secondary"}
-                    aria-pressed={course.is_saved}
-                    isPending={mutation.isPending}
-                    onClick={() =>
-                      mutation.mutate({
-                        path: `/${id}/reactions/bookmark`,
-                        method: course.is_saved ? "DELETE" : "PUT",
-                      })
-                    }
-                  >
-                    <Bookmark size={17} />
-                    {course.is_saved ? "저장됨" : "저장"}
-                  </Button>
-                </>
-              ) : (
-                <>
-                  <Link
-                    href="/login"
-                    className={buttonVariants({ variant: "secondary" })}
-                  >
-                    <Heart size={17} /> 좋아요 {course.like_count}
-                  </Link>
-                  <Link
-                    href="/login"
-                    className={buttonVariants({ variant: "secondary" })}
-                  >
-                    <Bookmark size={17} /> 저장
-                  </Link>
-                </>
-              )}
+              <ReactionButton
+                kind="like"
+                isActive={course.is_liked}
+                count={course.like_count}
+                canReact={!!user}
+                isPending={mutation.isPending}
+                onToggle={() => {
+                  if (!user) {
+                    router.push("/login");
+                    return;
+                  }
+                  mutation.mutate({
+                    path: `/${id}/reactions/like`,
+                    method: course.is_liked ? "DELETE" : "PUT",
+                  });
+                }}
+              />
+              <ReactionButton
+                kind="bookmark"
+                isActive={course.is_saved}
+                canReact={!!user}
+                isPending={mutation.isPending}
+                onToggle={() => {
+                  if (!user) {
+                    router.push("/login");
+                    return;
+                  }
+                  mutation.mutate({
+                    path: `/${id}/reactions/bookmark`,
+                    method: course.is_saved ? "DELETE" : "PUT",
+                  });
+                }}
+              />
               <Button
                 variant="secondary"
                 isPending={sharing}

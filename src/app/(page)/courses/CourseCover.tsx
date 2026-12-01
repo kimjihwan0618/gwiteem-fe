@@ -1,6 +1,6 @@
 "use client";
 import Image from "next/image";
-import { ImageIcon } from "lucide-react";
+import { Footprints } from "lucide-react";
 import { useState } from "react";
 import { styles } from "./styles";
 
@@ -20,7 +20,7 @@ export function CourseCover({ src, title }: { src?: string; title: string }) {
         />
       ) : (
         <div className={styles.coverFallback}>
-          <ImageIcon size={32} />
+          <Footprints size={32} aria-hidden="true" />
           <span>좋은 곳을 잇는 발걸음</span>
         </div>
       )}

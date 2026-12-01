@@ -1,8 +1,10 @@
 "use client";
 import { useState } from "react";
 import Link from "next/link";
-import { Heart } from "lucide-react";
+import { useRouter } from "next/navigation";
+import { ReactionButton } from "@/components/ui/ReactionButton";
 import { useAuth } from "@/components/domain/auth/AuthProvider";
+import { Avatar } from "@/components/ui/Avatar";
 import { Button } from "@/components/ui/Button";
 import { ConfirmDialog } from "@/components/ui/ConfirmDialog";
 import { useCourseComments, useCourseMutation } from "./hooks";
@@ -98,16 +100,20 @@ function CommentItem({
 }) {
   const { user } = useAuth();
   const mutation = useCourseMutation();
+  const router = useRouter();
   const [editing, setEditing] = useState(false);
   const [replying, setReplying] = useState(false);
   const [deleting, setDeleting] = useState(false);
   return (
     <article className={styles.comment}>
       <div className={styles.stopHeading}>
-        <p className={styles.placeTitle}>
-          {comment.author_name}
-          {comment.is_mine && " · 나"}
-        </p>
+        <div className={styles.commentAuthor}>
+          <Avatar name={comment.author_name} src={comment.avatar_url} />
+          <p className={styles.placeTitle}>
+            {comment.author_name}
+            {comment.is_mine && " · 나"}
+          </p>
+        </div>
         <time className={styles.small}>
           {comment.created_at.slice(0, 10)}
           {comment.updated_at !== comment.created_at && " · 수정됨"}
@@ -124,25 +130,24 @@ function CommentItem({
         <p className={styles.text}>{comment.content}</p>
       )}
       <div className={styles.actions}>
-        {user ? (
-          <Button
-            variant={comment.is_liked ? "primary" : "ghost"}
-            aria-pressed={comment.is_liked}
-            isPending={mutation.isPending}
-            onClick={() =>
-              mutation.mutate({
-                path: `/${courseId}/comments/${comment.id}/like`,
-                method: comment.is_liked ? "DELETE" : "PUT",
-              })
+        <ReactionButton
+          kind="like"
+          compact
+          isActive={comment.is_liked}
+          count={comment.like_count}
+          canReact={!!user}
+          isPending={mutation.isPending}
+          onToggle={() => {
+            if (!user) {
+              router.push("/login");
+              return;
             }
-          >
-            <Heart size={14} /> 좋아요 {comment.like_count}
-          </Button>
-        ) : (
-          <Link className={styles.link} href="/login">
-            좋아요 {comment.like_count}
-          </Link>
-        )}
+            mutation.mutate({
+              path: `/${courseId}/comments/${comment.id}/like`,
+              method: comment.is_liked ? "DELETE" : "PUT",
+            });
+          }}
+        />
         {!comment.parent_id &&
           (user ? (
             <Button variant="ghost" onClick={() => setReplying(!replying)}>

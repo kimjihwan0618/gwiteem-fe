@@ -97,6 +97,7 @@ export const styles = {
   detail: "grid items-start gap-6 lg:grid-cols-[1.2fr_1fr]",
   panel: "overflow-hidden rounded-2xl border border-border bg-surface",
   panelBody: "p-5 sm:p-7",
+  commentAuthor: "flex min-w-0 items-center gap-2 break-words",
   commentCount: "ml-1 text-xs font-normal tabular-nums text-muted",
   sectionTitle: "mb-4 text-lg font-semibold text-ink",
   timeline: "space-y-6",

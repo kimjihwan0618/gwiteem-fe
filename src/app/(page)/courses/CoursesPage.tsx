@@ -3,6 +3,7 @@ import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import { useEffect, useRef } from "react";
 import { Heart, MessageCircle, Plus } from "lucide-react";
+import { ScrollToTop } from "@/components/ui/ScrollToTop";
 import { PageShell } from "@/components/layout/PageShell";
 import { Button, buttonVariants } from "@/components/ui/Button";
 import { useAuth } from "@/components/domain/auth/AuthProvider";
@@ -185,6 +186,7 @@ export function CoursesPage() {
           </div>
         </div>
       )}
+      <ScrollToTop />
     </PageShell>
   );
 }

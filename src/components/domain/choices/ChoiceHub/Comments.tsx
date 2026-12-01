@@ -1,5 +1,5 @@
 "use client";
-import Image from "next/image";
+import { Avatar } from "@/components/ui/Avatar";
 import { useState } from "react";
 import { Button } from "@/components/ui/Button";
 import { ConfirmDialog } from "@/components/ui/ConfirmDialog";
@@ -138,20 +138,7 @@ function CommentRow({
   const [draft, setDraft] = useState(comment.content);
   return (
     <article className={styles.row}>
-      <span className={styles.avatar} aria-hidden="true">
-        {comment.avatar_url ? (
-          <Image
-            src={comment.avatar_url}
-            alt=""
-            width={32}
-            height={32}
-            unoptimized
-            className={styles.image}
-          />
-        ) : (
-          comment.author_name.slice(0, 1)
-        )}
-      </span>
+      <Avatar name={comment.author_name} src={comment.avatar_url} />
       <div className={styles.body}>
         <div className={styles.header}>
           <span className={styles.author}>{comment.author_name}</span>
