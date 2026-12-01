@@ -1,9 +1,9 @@
 import { pageMetadata } from "@/lib/seo";
-import NewQuestionPage from "./NewQuestionPage";
+import NewQuestionPage from "../../surveys/SurveyEditor";
 
 export const metadata = pageMetadata(
-  "질문 만들기 | 귀띔",
-  "일상의 고민을 질문으로 만들고 다른 사람들의 선택과 이유를 들어보세요.",
+  "질문 묶음 만들기 | 귀띔",
+  "궁금한 질문을 묶어 공개하거나 링크로 공유하고 사람들의 생각을 모아보세요.",
   "/questions/new",
   false,
 );

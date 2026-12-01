@@ -3,7 +3,7 @@ import type { Metadata } from "next";
 export const siteUrl = "https://gwiteem.com";
 export const siteName = "귀띔";
 export const siteDescription =
-  "직장·소비·관계·일상의 고민, 당신은 어떤 선택을 하나요? 귀띔에서 선택과 이유를 남기고 투표 결과와 댓글로 다른 사람들의 생각을 만나보세요.";
+  "일상·관계·직장·소비·취향·여행의 질문을 묶어 공유하고, 사람들의 생각과 친구의 속마음을 비교해 보세요. 귀띔에서 생각을 나누고 좋은 곳을 이어가요.";
 
 export function pageMetadata(
   title: string,

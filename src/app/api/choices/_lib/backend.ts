@@ -4,6 +4,7 @@ import { NextResponse } from "next/server";
 import {
   AuthBackendError,
   authErrorResponse,
+  clearAuthSession,
   getAuthorizationHeaders,
   getStoredAuth,
 } from "@/app/api/auth/_lib/server";
@@ -28,18 +29,29 @@ export async function proxyChoiceApi(
       authHeaders = await getAuthorizationHeaders();
     }
     const guestSessionId = request.headers.get("x-guest-session-id");
-    const response = await fetch(`${getBackendBaseUrl()}${path}`, {
-      signal: request.signal,
-      method: options.method ?? "GET",
-      body: options.body,
-      cache: "no-store",
-      headers: {
-        Accept: "application/json",
-        ...(options.body ? { "Content-Type": "application/json" } : {}),
-        ...(guestSessionId ? { "X-Guest-Session-Id": guestSessionId } : {}),
-        ...authHeaders,
-      },
-    });
+    const send = (headers: Record<string, string>) =>
+      fetch(`${getBackendBaseUrl()}${path}`, {
+        signal: request.signal,
+        method: options.method ?? "GET",
+        body: options.body,
+        cache: "no-store",
+        headers: {
+          Accept: "application/json",
+          ...(options.body ? { "Content-Type": "application/json" } : {}),
+          ...(guestSessionId ? { "X-Guest-Session-Id": guestSessionId } : {}),
+          ...headers,
+        },
+      });
+    let response = await send(authHeaders);
+    if (
+      response.status === 401 &&
+      storedAuth.accessToken &&
+      storedAuth.refreshToken
+    ) {
+      authHeaders = await getAuthorizationHeaders(true);
+      response = await send(authHeaders);
+    }
+    if (response.status === 401) await clearAuthSession();
     const body = await response.text();
     return new NextResponse(body, {
       status: response.status,
@@ -54,7 +66,10 @@ export async function proxyChoiceApi(
       },
     });
   } catch (error) {
-    if (error instanceof AuthBackendError) return authErrorResponse(error);
+    if (error instanceof AuthBackendError) {
+      if (error.status === 401) await clearAuthSession();
+      return authErrorResponse(error);
+    }
     return NextResponse.json(
       {
         success: false,

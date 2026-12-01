@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import { accessTokenResponseSchema } from "@/app/(page)/type/auth";
 import {
   authErrorResponse,
+  AuthBackendError,
   clearAuthSession,
   getStoredAuth,
   requestAuthBackend,
@@ -38,7 +39,9 @@ export async function POST() {
       message: "로그인 세션을 갱신했습니다.",
     });
   } catch (error) {
-    await clearAuthSession();
+    if (error instanceof AuthBackendError && error.status === 401) {
+      await clearAuthSession();
+    }
     return authErrorResponse(error);
   }
 }

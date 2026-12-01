@@ -329,12 +329,9 @@ export function ChoiceHub(props: ChoiceHubProps) {
                     함께 걷고 싶은 코스로.
                   </p>
                   <Link href="/courses" className={refreshStyles.asideLink}>
-                    발걸음 미리보기
+                    발걸음 둘러보기
                     <ArrowUpRight size={16} />
                   </Link>
-                  <span className={refreshStyles.preview}>
-                    코스 공유 준비 중
-                  </span>
                 </aside>
               </div>
             </div>

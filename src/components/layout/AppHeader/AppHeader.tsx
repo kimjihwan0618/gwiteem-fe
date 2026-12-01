@@ -19,7 +19,9 @@ function Navigation() {
     ? 1
     : params.get("view") === "my" || pathname.startsWith("/settings")
       ? 2
-      : pathname === "/" || pathname.startsWith("/questions")
+      : pathname === "/" ||
+          pathname.startsWith("/questions") ||
+          pathname.startsWith("/surveys")
         ? 0
         : -1;
   return (

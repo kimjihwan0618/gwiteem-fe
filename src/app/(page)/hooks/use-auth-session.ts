@@ -22,6 +22,8 @@ export function useAuthSession() {
 
   useEffect(() => {
     let isMounted = true;
+    const expire = () => setUserState(null);
+    window.addEventListener("auth-session-expired", expire);
     getSession()
       .then((response) => {
         if (isMounted) setUserState(response.data.user);
@@ -34,6 +36,7 @@ export function useAuthSession() {
       });
     return () => {
       isMounted = false;
+      window.removeEventListener("auth-session-expired", expire);
     };
   }, []);
 

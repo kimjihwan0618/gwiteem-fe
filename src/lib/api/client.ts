@@ -61,6 +61,13 @@ export async function apiClient<T>(
 
   const payload: unknown = await response.json().catch(() => null);
   if (!response.ok) {
+    if (
+      response.status === 401 &&
+      typeof window !== "undefined" &&
+      !path.startsWith("/api/auth/")
+    ) {
+      window.dispatchEvent(new Event("auth-session-expired"));
+    }
     const failure = payload as {
       message?: string;
       code?: string;

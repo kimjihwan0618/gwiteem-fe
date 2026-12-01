@@ -1,4 +1,11 @@
 export const queryKeys = {
+  surveys: {
+    all: ["surveys"] as const,
+    list: (query: string, userId: string | number | null) =>
+      ["surveys", "list", query, userId] as const,
+    detail: (slug: string, compare: string, userId: string | number | null) =>
+      ["surveys", "detail", slug, compare, userId] as const,
+  },
   courses: {
     directions: (params: string) => ["course-directions", params] as const,
     map: ["kakao-map-sdk"] as const,

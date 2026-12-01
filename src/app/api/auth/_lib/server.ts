@@ -163,9 +163,10 @@ export async function getStoredAuth() {
   };
 }
 
-export async function getAuthorizationHeaders() {
+export async function getAuthorizationHeaders(forceRefresh = false) {
   const { accessToken, refreshToken } = await getStoredAuth();
-  if (accessToken) return { Authorization: `Bearer ${accessToken}` };
+  if (accessToken && !forceRefresh)
+    return { Authorization: `Bearer ${accessToken}` };
   if (!refreshToken) {
     throw new AuthBackendError(
       "로그인 세션이 만료되었습니다. 다시 로그인해 주세요.",

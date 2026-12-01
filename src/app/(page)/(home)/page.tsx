@@ -1,5 +1,5 @@
 import { pageMetadata, siteDescription, siteName, siteUrl } from "@/lib/seo";
-import HomePage from "./HomePage";
+import HomePage from "../surveys/SurveyHome";
 
 type Props = {
   searchParams: Promise<Record<string, string | string[] | undefined>>;
@@ -12,7 +12,9 @@ export async function generateMetadata({ searchParams }: Props) {
     (key) => key.startsWith("utm_") || ["gclid", "fbclid"].includes(key),
   );
   return pageMetadata(
-    params.view === "my" ? "마이 | 귀띔" : "속마음 | 귀띔 — 당신의 선택은?",
+    params.view === "my"
+      ? "마이 | 귀띔"
+      : "속마음 | 귀띔 — 질문으로 서로를 알아가요",
     siteDescription,
     "/",
     isMainPage,
