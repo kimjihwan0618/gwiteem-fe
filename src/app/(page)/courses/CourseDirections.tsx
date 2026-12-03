@@ -90,10 +90,12 @@ function TransitVehicles({
 export function CourseDirections({
   places,
   selectedIndex,
+  focusRequest,
   onSelect,
 }: {
   places: CoursePlace[];
   selectedIndex?: number;
+  focusRequest?: number;
   onSelect?: (index: number) => void;
 }) {
   const [segment, setSegment] = useState(0);
@@ -111,6 +113,7 @@ export function CourseDirections({
       <CourseMap
         places={places}
         selectedIndex={selectedIndex}
+        focusRequest={focusRequest}
         onSelect={onSelect}
         routePaths={to ? route?.paths : undefined}
         routeTypes={to ? route?.pathTypes : undefined}

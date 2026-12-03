@@ -74,7 +74,7 @@ function Content() {
             </Link>
           )}
         </div>
-        {mine && user && <MyCoursesPanel />}
+        {mine && <MyCoursesPanel />}
         {mine && (
           <nav className={styles.tabs} aria-label="내 속마음">
             <button

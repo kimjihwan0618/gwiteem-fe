@@ -11,6 +11,7 @@ import type { Directions } from "./type/directions";
 export function CourseMap({
   places,
   selectedIndex = -1,
+  focusRequest = 0,
   onSelect,
   routePaths,
   routeTypes,
@@ -18,6 +19,7 @@ export function CourseMap({
 }: {
   places: CoursePlace[];
   selectedIndex?: number;
+  focusRequest?: number;
   onSelect?: (index: number) => void;
   routePaths?: Directions["paths"];
   routeTypes?: Directions["pathTypes"];
@@ -65,13 +67,38 @@ export function CourseMap({
     const overlays = places.map((place, index) => {
       const button = document.createElement("button");
       button.type = "button";
-      button.textContent = String(index + 1);
+      const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+      svg.setAttribute("viewBox", "0 0 44 56");
+      svg.setAttribute("width", "44");
+      svg.setAttribute("height", "56");
+      svg.setAttribute("aria-hidden", "true");
+      const sole = document.createElementNS(svg.namespaceURI, "path");
+      sole.setAttribute(
+        "d",
+        "M21 3C12 3 7 11 7 20c0 7 3 13 8 17l16-5c3-6 6-12 6-18C37 7 30 2 21 3Zm-5 38 15-5 1 8c1 5-2 9-7 10-5 1-9-2-9-7Z",
+      );
+      sole.setAttribute("fill", "currentColor");
+      sole.setAttribute("stroke", "var(--color-surface)");
+      sole.setAttribute("stroke-width", "2");
+      sole.setAttribute("stroke-linejoin", "round");
+      const number = document.createElementNS(svg.namespaceURI, "text");
+      number.setAttribute("x", "22");
+      number.setAttribute("y", "23");
+      number.setAttribute("text-anchor", "middle");
+      number.setAttribute("dominant-baseline", "middle");
+      number.setAttribute("fill", "var(--color-surface)");
+      number.setAttribute("font-size", "14");
+      number.setAttribute("font-weight", "700");
+      number.textContent = String(index + 1);
+      svg.append(sole, number);
+      button.append(svg);
       button.className = mapMarker({ active: index === selectedIndex });
       button.setAttribute("aria-label", `${index + 1}. ${place.name}`);
       button.title = `${index + 1}. ${place.name}${index === 0 ? " · 출발" : index === places.length - 1 ? " · 도착" : ""}`;
       button.setAttribute("aria-pressed", String(index === selectedIndex));
       button.onclick = (event) => {
         event.stopPropagation();
+        instance.panTo(path[index]);
         callbacks.current.onSelect?.(index);
       };
       return new maps.CustomOverlay({
@@ -109,6 +136,23 @@ export function CourseMap({
     map.current.setBounds(bounds);
     return () => lines.forEach((line) => line.setMap(null));
   }, [routePaths, routeTypes, isTransit, sdk.data]);
+  const selectedPlace = places[selectedIndex];
+  const selectedLatitude = selectedPlace?.latitude;
+  const selectedLongitude = selectedPlace?.longitude;
+  useEffect(() => {
+    if (
+      !map.current ||
+      !sdk.data ||
+      selectedLatitude == null ||
+      selectedLongitude == null
+    )
+      return;
+    // 상세 화면은 첫 진입 시 전체 경로를 유지하고 사용자가 포인트를 누르면 이동한다.
+    if (focusRequest === 0) return;
+    map.current.panTo(
+      new sdk.data.maps.LatLng(selectedLatitude, selectedLongitude),
+    );
+  }, [selectedLatitude, selectedLongitude, focusRequest, sdk.data, routePaths]);
   if (sdk.isPending)
     return (
       <div className={styles.loading} role="status">

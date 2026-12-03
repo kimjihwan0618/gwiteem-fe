@@ -6,7 +6,7 @@ import { SiteFooter } from "@/components/layout/SiteFooter";
 import { Button } from "@/components/ui/Button";
 import { Input } from "@/components/ui/Input";
 import { useToast } from "@/components/ui/ToastProvider";
-import { ArrowLeft, Check, Copy, Link2 } from "lucide-react";
+import { ArrowLeft, Check, Link2 } from "lucide-react";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { Suspense, useState } from "react";
@@ -24,7 +24,7 @@ function Content({ slug }: { slug: string }) {
   useSurveyGuestMigration();
   const params = useSearchParams();
   const compare = params.get("compare") ?? "";
-  const query = useSurvey(slug, compare);
+  const query = useSurvey(slug, "");
   return (
     <div className={layout.root}>
       <AppHeader />
@@ -39,18 +39,14 @@ function Content({ slug }: { slug: string }) {
           <div className={styles.state}>
             <p>{query.error.message}</p>
             <Button onClick={() => void query.refetch()}>다시 시도</Button>
-            {compare && (
-              <Link href={`/surveys/${slug}`} className={styles.link}>
-                비교 없이 질문 보기
-              </Link>
-            )}
           </div>
         ) : (
           <Detail
             key={`${slug}-${compare}-${params.get("view")}`}
             data={query.data}
-            compare={compare}
-            isParticipationLink={params.get("view") === "participate"}
+            isParticipationLink={
+              params.get("view") === "participate" || !!compare
+            }
           />
         )}
       </main>
@@ -60,11 +56,9 @@ function Content({ slug }: { slug: string }) {
 }
 function Detail({
   data,
-  compare,
   isParticipationLink,
 }: {
   data: SurveyDetail;
-  compare: string;
   isParticipationLink: boolean;
 }) {
   const action = useSurveyAction(data.slug);
@@ -73,10 +67,9 @@ function Detail({
     isParticipationLink || data.visibility === "unlisted" || !data.my_answers,
   );
   const [fallback, setFallback] = useState("");
-  async function copy(token?: string | null) {
+  async function copy() {
     const url = new URL(`/surveys/${data.slug}`, window.location.origin);
     url.searchParams.set("view", "participate");
-    if (token) url.searchParams.set("compare", token);
     try {
       await navigator.clipboard.writeText(url.toString());
       toast.success("링크를 복사했어요.");
@@ -85,19 +78,6 @@ function Detail({
       setFallback(url.toString());
       toast.info("아래 링크를 직접 복사해 주세요.");
     }
-  }
-  function share(enabled: boolean) {
-    action.mutate(
-      { kind: "share", enabled },
-      {
-        onSuccess: (r) => {
-          toast.success(r.message);
-          if (enabled) void copy(r.data.share_token);
-          else setFallback("");
-        },
-        onError: (e) => toast.error(e.message),
-      },
-    );
   }
   return (
     <div className={styles.stack}>
@@ -111,21 +91,17 @@ function Detail({
       </div>
       <h1 className={styles.heading}>{data.title}</h1>
       <p className={styles.muted}>{data.description}</p>
-      <Button variant="secondary" onClick={() => void copy()}>
-        <Link2 size={16} />
-        질문 링크 복사
-      </Button>
+      {(participating || !data.my_answers) && (
+        <Button variant="secondary" onClick={() => void copy()}>
+          <Link2 size={16} />
+          질문 공유하기
+        </Button>
+      )}
       {fallback && (
         <label className={styles.field}>
           <span className={styles.label}>공유 링크</span>
           <Input readOnly value={fallback} onFocus={(e) => e.target.select()} />
         </label>
-      )}
-      {compare && participating && (
-        <div className={styles.notice}>
-          친구가 속마음 비교를 초대했어요. 모든 질문에 답하면 같은 점과 다른
-          점을 확인할 수 있어요.
-        </div>
       )}
       {participating && (
         <Participation
@@ -159,68 +135,12 @@ function Detail({
       {!participating && data.my_answers && (
         <section className={styles.notice}>
           <h2 className={styles.title}>속마음을 남겼어요!</h2>
-          <p>
-            내 답변을 공유하면 링크를 받은 사람이 참여 후 모든 문항의 내 선택을
-            볼 수 있어요.
-          </p>
           <div className={styles.actions}>
-            {data.share_token ? (
-              <>
-                <Button
-                  variant="secondary"
-                  onClick={() => void copy(data.share_token)}
-                >
-                  <Copy size={16} />
-                  친구 비교 링크 복사
-                </Button>
-                <Button
-                  variant="ghost"
-                  isPending={action.isPending}
-                  onClick={() => share(false)}
-                >
-                  답변 공유 끄기
-                </Button>
-              </>
-            ) : (
-              <Button isPending={action.isPending} onClick={() => share(true)}>
-                내 답변 공유하고 친구 초대
-              </Button>
-            )}
-            <Button
-              variant="ghost"
-              disabled={action.isPending}
-              onClick={() => setParticipating(true)}
-            >
-              답변 수정
+            <Button variant="secondary" onClick={() => void copy()}>
+              <Link2 size={16} />
+              질문 공유하기
             </Button>
           </div>
-        </section>
-      )}
-      {!participating && data.friend_answers && (
-        <section className={styles.compare}>
-          <h2 className={styles.title}>우리의 속마음</h2>
-          <p>
-            {data.question_count}개 중{" "}
-            {
-              data.my_answers?.filter((a, i) => a === data.friend_answers?.[i])
-                .length
-            }
-            개가 같아요.
-          </p>
-          {data.questions.map((q, i) => (
-            <div className={styles.result} key={i}>
-              <h3 className={styles.label}>{q.title}</h3>
-              <p className={styles.muted}>
-                나: {q.options[data.my_answers?.[i] ?? 0]} · 친구:{" "}
-                {q.options[data.friend_answers?.[i] ?? 0]}
-              </p>
-              <span className={styles.small}>
-                {data.my_answers?.[i] === data.friend_answers?.[i]
-                  ? "같은 생각이에요"
-                  : "미리 이야기해 볼 부분이에요"}
-              </span>
-            </div>
-          ))}
         </section>
       )}
       {!participating && data.results && (

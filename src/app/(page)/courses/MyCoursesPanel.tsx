@@ -4,10 +4,12 @@ import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import { Bookmark, Footprints } from "lucide-react";
 import { Button } from "@/components/ui/Button";
+import { useAuth } from "@/components/domain/auth/AuthProvider";
 import { useCourses } from "./hooks";
 import { courseChip, styles } from "./styles";
 
 export function MyCoursesPanel() {
+  const { user, isReady } = useAuth();
   const params = useSearchParams();
   const router = useRouter();
   const scope = params.get("courses") === "saved" ? "saved" : "mine";
@@ -52,7 +54,17 @@ export function MyCoursesPanel() {
           <Bookmark size={16} /> 저장한 코스
         </button>
       </div>
-      {query.isPending ? (
+      {isReady && !user ? (
+        <div className={styles.state}>
+          <p>로그인하고 내 발걸음을 모아 보세요.</p>
+          <Link
+            href={`/login?${new URLSearchParams({ next: `/?${params}` })}`}
+            className={styles.link}
+          >
+            로그인
+          </Link>
+        </div>
+      ) : !isReady || query.isPending ? (
         <div className={styles.loading} role="status">
           코스를 불러오는 중이에요…
         </div>
@@ -103,7 +115,7 @@ export function MyCoursesPanel() {
           ))}
         </div>
       )}
-      {query.hasNextPage && (
+      {user && query.hasNextPage && (
         <Button
           variant="secondary"
           isPending={query.isFetchingNextPage}

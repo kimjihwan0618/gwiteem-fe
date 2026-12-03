@@ -102,6 +102,10 @@ export const styles = {
   sectionTitle: "mb-4 text-lg font-semibold text-ink",
   timeline: "space-y-6",
   place: "flex gap-4",
+  placeCardRow: "flex items-center justify-between gap-3",
+  placeSelect: "focus-ring min-w-0 flex-1 rounded text-left",
+  placeDetails: "min-w-0 flex-1 break-words",
+  placeExternalLink: "flex shrink-0 items-center gap-1",
   number:
     "grid size-8 shrink-0 place-items-center rounded-full bg-brand-50 text-sm font-semibold text-brand-700",
   placeTitle: "font-medium text-ink",
@@ -129,12 +133,12 @@ export const stopButton = cva(
   },
 );
 export const mapMarker = cva(
-  "focus-ring grid size-9 cursor-pointer place-items-center rounded-full border-2 border-white text-sm font-semibold shadow-md transition-transform",
+  "focus-ring grid h-14 w-11 cursor-pointer place-items-center rounded-lg bg-transparent drop-shadow-md transition-transform hover:scale-110",
   {
     variants: {
       active: {
-        true: "scale-110 bg-brand-700 text-white",
-        false: "bg-surface text-brand-700",
+        true: "scale-125 text-brand-900",
+        false: "text-brand-600",
       },
     },
   },

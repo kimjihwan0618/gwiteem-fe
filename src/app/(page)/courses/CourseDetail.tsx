@@ -12,9 +12,11 @@ import { useToast } from "@/components/ui/ToastProvider";
 import { useCourse, useCourseMutation } from "./hooks";
 import { PlaceInformation } from "./PlaceInformation";
 import { CourseDirections } from "./CourseDirections";
-import { CourseCover } from "./CourseCover";
+import { PlacePhoto } from "./PlacePhoto";
 import { CourseComments } from "./CourseComments";
 import { styles, stopButton } from "./styles";
+
+const visitNotice = "방문 전 운영시간과 이용 조건을 확인해 주세요.";
 
 export function CourseDetail({ id }: { id: number }) {
   const query = useCourse(id);
@@ -23,6 +25,11 @@ export function CourseDetail({ id }: { id: number }) {
   const router = useRouter();
   const toast = useToast();
   const [selected, setSelected] = useState(0);
+  const [focusRequest, setFocusRequest] = useState(0);
+  function selectPlace(index: number) {
+    setSelected(index);
+    setFocusRequest((value) => value + 1);
+  }
   const [deleting, setDeleting] = useState(false);
   const [shareUrl, setShareUrl] = useState("");
   const [sharing, setSharing] = useState(false);
@@ -162,34 +169,48 @@ export function CourseDetail({ id }: { id: number }) {
           )}
           <div className={styles.split}>
             <div className={styles.stack}>
-              <h2 className={styles.sectionTitle}>이렇게 걸어 보세요</h2>
+              {course.places.length > 0 && (
+                <p className={styles.small}>{visitNotice}</p>
+              )}
               <ol className={styles.list}>
                 {course.places.map((place, index) => (
                   <li key={place.provider_id} className={styles.stack}>
-                    <button
-                      className={stopButton({ active: selected === index })}
-                      aria-pressed={selected === index}
-                      onClick={() => setSelected(index)}
-                    >
-                      <div className={styles.place}>
-                        <span className={styles.number}>{index + 1}</span>
-                        <div>
-                          <h3 className={styles.placeTitle}>
-                            {place.name} · 지도에서 보기
-                          </h3>
-                          {place.note && (
-                            <p className={styles.text}>{place.note}</p>
+                    <div className={stopButton({ active: selected === index })}>
+                      <div className={styles.placeCardRow}>
+                        <button
+                          type="button"
+                          className={styles.placeSelect}
+                          aria-pressed={selected === index}
+                          aria-label={`${index + 1}. ${place.name} 지도 위치로 이동`}
+                          onClick={() => selectPlace(index)}
+                        >
+                          <div className={styles.place}>
+                            <span className={styles.number}>{index + 1}</span>
+                            <div className={styles.placeDetails}>
+                              <h3 className={styles.placeTitle}>
+                                {place.name}
+                              </h3>
+                              <p className={styles.small}>
+                                {place.address || "주소 정보 없음"}
+                              </p>
+                              {place.note &&
+                                place.note.trim() !== visitNotice && (
+                                  <p className={styles.text}>{place.note}</p>
+                                )}
+                            </div>
+                          </div>
+                        </button>
+                        <div className={styles.placeExternalLink}>
+                          {place.has_photo && (
+                            <PlacePhoto
+                              title={place.name}
+                              src={`/api/courses/${course.id}/places/${index}/photo?v=${course.revision}`}
+                            />
                           )}
+                          <PlaceInformation place={place} isCompact />
                         </div>
                       </div>
-                    </button>
-                    <PlaceInformation place={place} />
-                    {place.has_photo && (
-                      <CourseCover
-                        title={`${place.name} 사진`}
-                        src={`/api/courses/${course.id}/places/${index}/photo?v=${course.revision}`}
-                      />
-                    )}
+                    </div>
                   </li>
                 ))}
               </ol>
@@ -201,7 +222,8 @@ export function CourseDetail({ id }: { id: number }) {
               <CourseDirections
                 places={course.places}
                 selectedIndex={selected}
-                onSelect={setSelected}
+                focusRequest={focusRequest}
+                onSelect={selectPlace}
               />
             </aside>
           </div>
