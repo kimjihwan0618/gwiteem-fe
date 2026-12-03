@@ -108,3 +108,15 @@ export function useSurveyAction(slug: string) {
       client.invalidateQueries({ queryKey: queryKeys.surveys.all }),
   });
 }
+
+export function useDeleteSurvey(slug: string) {
+  const client = useQueryClient();
+  return useMutation({
+    mutationFn: () =>
+      apiClient(`/api/surveys/${encodeURIComponent(slug)}`, z.null(), {
+        method: "DELETE",
+      }),
+    onSuccess: () =>
+      client.invalidateQueries({ queryKey: queryKeys.surveys.all }),
+  });
+}

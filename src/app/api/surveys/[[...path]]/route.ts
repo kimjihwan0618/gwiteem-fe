@@ -4,6 +4,18 @@ import { surveyCreateSchema } from "@/app/(page)/surveys/type";
 import { z } from "zod";
 
 type Context = { params: Promise<{ path?: string[] }> };
+export async function DELETE(request: Request, context: Context) {
+  const { path = [] } = await context.params;
+  if (path.length !== 1) return new NextResponse(null, { status: 404 });
+  return proxyChoiceApi(
+    request,
+    `/api/v1/surveys/${encodeURIComponent(path[0])}`,
+    {
+      method: "DELETE",
+      requiresAuth: true,
+    },
+  );
+}
 export async function GET(request: Request, context: Context) {
   const { path = [] } = await context.params;
   if (path.length > 1) return new NextResponse(null, { status: 404 });

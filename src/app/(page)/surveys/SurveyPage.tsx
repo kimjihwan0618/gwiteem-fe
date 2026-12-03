@@ -4,14 +4,20 @@ import { CategoryCover } from "@/components/domain/surveys/CategoryCover";
 import { AppHeader } from "@/components/layout/AppHeader";
 import { SiteFooter } from "@/components/layout/SiteFooter";
 import { Button } from "@/components/ui/Button";
+import { ConfirmDialog } from "@/components/ui/ConfirmDialog";
 import { Input } from "@/components/ui/Input";
 import { useToast } from "@/components/ui/ToastProvider";
 import { ArrowLeft, Check, Link2 } from "lucide-react";
 import Link from "next/link";
-import { useSearchParams } from "next/navigation";
+import { useSearchParams, useRouter } from "next/navigation";
 import { Suspense, useState } from "react";
 import { option, styles } from "./Survey.styles";
-import { useSurvey, useSurveyAction, useSurveyGuestMigration } from "./hooks";
+import {
+  useSurvey,
+  useSurveyAction,
+  useSurveyGuestMigration,
+  useDeleteSurvey,
+} from "./hooks";
 import type { SurveyDetail } from "./type";
 export default function SurveyPage({ slug }: { slug: string }) {
   return (
@@ -62,6 +68,9 @@ function Detail({
   isParticipationLink: boolean;
 }) {
   const action = useSurveyAction(data.slug);
+  const deletion = useDeleteSurvey(data.slug);
+  const router = useRouter();
+  const [deleting, setDeleting] = useState(false);
   const toast = useToast();
   const [participating, setParticipating] = useState(
     isParticipationLink || data.visibility === "unlisted" || !data.my_answers,
@@ -90,6 +99,31 @@ function Detail({
         </span>
       </div>
       <h1 className={styles.heading}>{data.title}</h1>
+      {data.is_author && (
+        <div className={styles.actions}>
+          <Button variant="danger" onClick={() => setDeleting(true)}>
+            질문 삭제
+          </Button>
+        </div>
+      )}
+      <ConfirmDialog
+        isOpen={deleting}
+        title="질문을 삭제할까요?"
+        description="질문과 참여 답변이 함께 삭제되며 복구할 수 없어요."
+        confirmLabel="질문 삭제"
+        destructive
+        isPending={deletion.isPending}
+        onClose={() => setDeleting(false)}
+        onConfirm={() =>
+          deletion.mutate(undefined, {
+            onSuccess: (response) => {
+              toast.success(response.message);
+              router.replace("/");
+            },
+            onError: (error) => toast.error(error.message),
+          })
+        }
+      />
       <p className={styles.muted}>{data.description}</p>
       {(participating || !data.my_answers) && (
         <Button variant="secondary" onClick={() => void copy()}>

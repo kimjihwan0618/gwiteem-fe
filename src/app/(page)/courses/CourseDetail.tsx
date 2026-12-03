@@ -103,8 +103,8 @@ export function CourseDetail({ id }: { id: number }) {
                 >
                   수정
                 </Link>
-                <Button variant="ghost" onClick={() => setDeleting(true)}>
-                  삭제
+                <Button variant="danger" onClick={() => setDeleting(true)}>
+                  코스 삭제
                 </Button>
               </div>
             )}
