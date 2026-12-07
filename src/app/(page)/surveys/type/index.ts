@@ -46,3 +46,16 @@ export const surveyListSchema = z.object({
 export type SurveyItem = z.infer<typeof surveyItemSchema>;
 export type SurveyDetail = z.infer<typeof surveyDetailSchema>;
 export type SurveyCreate = z.infer<typeof surveyCreateSchema>;
+
+export const surveyDraftRequestSchema = z.object({
+  category: z.string().min(1),
+  prompt: z.string().trim().min(5, "주제를 5자 이상 입력해 주세요.").max(1500),
+  question_count: z.number().int().min(1).max(12),
+});
+export const surveyDraftSchema = surveyCreateSchema.pick({
+  title: true,
+  description: true,
+  questions: true,
+});
+export type SurveyDraftRequest = z.infer<typeof surveyDraftRequestSchema>;
+export type SurveyDraft = z.infer<typeof surveyDraftSchema>;

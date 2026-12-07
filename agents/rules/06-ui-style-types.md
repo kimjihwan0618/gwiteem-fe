@@ -76,3 +76,14 @@
 - pending에는 spinner와 비활성화를 함께 적용해 중복 요청을 막는다. 비로그인 상태에서도 같은 모양을 유지하고 기존 로그인 안내 흐름을 연결한다.
 - API 호출·인증·실패 처리는 기존 page hook과 호출부에 두고 공통 UI는 표시와 이벤트 전달만 담당한다. 조회용 수치에는 동작하는 버튼처럼 보이는 스타일을 적용하지 않는다.
 - 동일 기능의 UI를 변경할 때는 목록·상세·댓글·마이의 사용처를 함께 확인한다. 지원하지 않는 저장 등의 기능을 UI 일관성을 이유로 새로 만들지는 않는다.
+
+## 공통 브랜드 로딩
+
+- 신규·수정하는 로딩 UI는 `@/components/ui/BrandLoading`의 `BrandLoading` 또는 `BrandSpinner`를 사용한다. 별도 LoaderCircle·회전 아이콘을 만들지 않는다.
+- 영역 로딩에는 `<BrandLoading label="불러오는 중" />`, 작은 인라인 영역에는 `compact`를 사용한다. `BrandLoading`은 status·aria-live를 제공한다.
+- 버튼 로딩은 기존 `Button`의 `isPending`·`loadingText`로 연결한다. 공통 Button이 BrandSpinner를 표시한다.
+- BrandSpinner는 장식용(aria-hidden)이다. 단독 사용 시 호출부에서 상태 문구나 aria-busy를 제공한다. 크기는 sm/md/lg로 지정한다.
+- 레이아웃 보존이 필요한 목록의 Skeleton은 유지할 수 있다. 영역 상단에 BrandLoading을 한 번 표시하고 개별 Skeleton마다 로고를 반복하지 않는다.
+- 브랜드 심볼의 원본 컴포넌트는 `BrandLogo`의 public export `BrandMark`다. 로고 경로를 복제하지 않는다.
+
+- 공통 로딩은 `BrandLoading.module.css`의 획 그리기 애니메이션을 사용한다. 외곽 → 안쪽 → 작은 곡선 순서로 그린 후 반복하며, 페이지마다 회전 링이나 별도 애니메이션을 추가하지 않는다.

@@ -1,6 +1,8 @@
 "use client";
+
+import { BrandSpinner } from "@/components/ui/BrandLoading";
 import { useState } from "react";
-import { Heart, Bookmark, LoaderCircle } from "lucide-react";
+import { Heart, Bookmark } from "lucide-react";
 import {
   reactionVariants,
   reactionIcon,
@@ -45,7 +47,7 @@ export function ReactionButton({
     >
       <span className={styles.iconWrap} aria-hidden="true">
         {isPending ? (
-          <LoaderCircle size={compact ? 16 : 18} className={styles.loader} />
+          <BrandSpinner />
         ) : (
           <Icon
             size={compact ? 16 : 18}

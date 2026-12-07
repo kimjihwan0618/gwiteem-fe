@@ -1,6 +1,7 @@
 "use client";
 
-import { LoaderCircle } from "lucide-react";
+import { BrandSpinner } from "@/components/ui/BrandLoading";
+
 import type { UseMutationResult } from "@tanstack/react-query";
 import type { ApiResponse } from "@/lib/api/response";
 import type { SocialProvider } from "@/app/(page)/type/auth";
@@ -38,7 +39,7 @@ export function SocialButton({
     >
       <span className={socialMarkVariants({ provider })}>
         {isCurrentPending ? (
-          <LoaderCircle size={20} className={socialButtonStyles.loader} />
+          <BrandSpinner />
         ) : (
           <SocialBrandIcon provider={provider} />
         )}

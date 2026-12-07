@@ -1,6 +1,9 @@
 import { NextResponse } from "next/server";
 import { proxyChoiceApi } from "../../choices/_lib/backend";
-import { surveyCreateSchema } from "@/app/(page)/surveys/type";
+import {
+  surveyCreateSchema,
+  surveyDraftRequestSchema,
+} from "@/app/(page)/surveys/type";
 import { z } from "zod";
 
 type Context = { params: Promise<{ path?: string[] }> };
@@ -32,8 +35,10 @@ export async function POST(request: Request, context: Context) {
       requiresAuth: true,
     });
   }
-  const schema =
-    path.length === 0
+  const isAiDraft = path.length === 1 && path[0] === "ai-draft";
+  const schema = isAiDraft
+    ? surveyDraftRequestSchema
+    : path.length === 0
       ? surveyCreateSchema
       : path.length === 2 && path[1] === "responses"
         ? z.object({
@@ -59,7 +64,7 @@ export async function POST(request: Request, context: Context) {
     {
       method: "POST",
       body: JSON.stringify(parsed.data),
-      requiresAuth: path.length === 0,
+      requiresAuth: path.length === 0 || isAiDraft,
     },
   );
 }

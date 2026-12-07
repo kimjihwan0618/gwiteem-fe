@@ -1,4 +1,6 @@
 "use client";
+
+import { BrandLoading } from "@/components/ui/BrandLoading";
 import { choiceHubStyles as layout } from "@/components/domain/choices/ChoiceHub/styles";
 import { CategoryCover } from "@/components/domain/surveys/CategoryCover";
 import { AppHeader } from "@/components/layout/AppHeader";
@@ -21,7 +23,7 @@ import {
 import type { SurveyDetail } from "./type";
 export default function SurveyPage({ slug }: { slug: string }) {
   return (
-    <Suspense fallback={<div className={styles.skeleton} />}>
+    <Suspense fallback={<BrandLoading />}>
       <Content slug={slug} />
     </Suspense>
   );
@@ -40,7 +42,7 @@ function Content({ slug }: { slug: string }) {
           속마음으로
         </Link>
         {query.isPending ? (
-          <div className={styles.skeleton} />
+          <BrandLoading />
         ) : query.isError ? (
           <div className={styles.state}>
             <p>{query.error.message}</p>

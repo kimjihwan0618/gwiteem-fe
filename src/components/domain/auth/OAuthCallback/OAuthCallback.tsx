@@ -1,6 +1,7 @@
 "use client";
 
-import { LoaderCircle } from "lucide-react";
+import { BrandSpinner } from "@/components/ui/BrandLoading";
+
 import Link from "next/link";
 import { useEffect, useRef } from "react";
 import type { UseMutationResult } from "@tanstack/react-query";
@@ -51,9 +52,7 @@ export function OAuthCallback({
   return (
     <main className={oauthCallbackStyles.root}>
       <section className={oauthCallbackStyles.card}>
-        {!invalid && (
-          <LoaderCircle className={oauthCallbackStyles.spinner} aria-hidden />
-        )}
+        {!invalid && <BrandSpinner />}
         <h1 className={oauthCallbackStyles.title}>
           {invalid ? "소셜 로그인을 완료하지 못했습니다" : "로그인 확인 중"}
         </h1>

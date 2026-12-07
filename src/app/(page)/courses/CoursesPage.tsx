@@ -1,4 +1,6 @@
 "use client";
+
+import { BrandLoading } from "@/components/ui/BrandLoading";
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import { useEffect, useRef } from "react";
@@ -111,7 +113,7 @@ export function CoursesPage() {
       />
       {!isReady || query.isPending ? (
         <div className={styles.loading} role="status">
-          코스를 불러오는 중이에요…
+          <BrandLoading compact label="코스를 불러오는 중이에요" />
         </div>
       ) : query.isError && !courses.length ? (
         <div className={styles.state} role="alert">
@@ -170,7 +172,7 @@ export function CoursesPage() {
           </div>
           <div ref={sentinel} className={styles.pagination} role="status">
             {query.isFetchingNextPage ? (
-              "다음 코스를 불러오는 중이에요…"
+              <BrandLoading compact label="다음 코스를 불러오는 중이에요" />
             ) : query.isFetchNextPageError ? (
               <Button
                 variant="secondary"

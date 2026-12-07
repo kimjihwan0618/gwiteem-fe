@@ -12,6 +12,8 @@ import { apiClient } from "@/lib/api/client";
 import { queryKeys } from "@/lib/query-keys";
 import { useAuth } from "@/components/domain/auth/AuthProvider";
 import {
+  surveyDraftSchema,
+  type SurveyDraftRequest,
   surveyDetailSchema,
   surveyListSchema,
   type SurveyCreate,
@@ -118,5 +120,16 @@ export function useDeleteSurvey(slug: string) {
       }),
     onSuccess: () =>
       client.invalidateQueries({ queryKey: queryKeys.surveys.all }),
+  });
+}
+
+export function useGenerateSurveyDraft() {
+  return useMutation({
+    mutationFn: (body: SurveyDraftRequest) =>
+      apiClient("/api/surveys/ai-draft", surveyDraftSchema, {
+        method: "POST",
+        body,
+      }),
+    retry: false,
   });
 }

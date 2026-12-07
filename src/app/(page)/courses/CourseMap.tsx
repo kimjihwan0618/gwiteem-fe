@@ -1,4 +1,6 @@
 "use client";
+
+import { BrandLoading } from "@/components/ui/BrandLoading";
 import { useEffect, useRef } from "react";
 import { MapPin } from "lucide-react";
 import { Button } from "@/components/ui/Button";
@@ -156,7 +158,7 @@ export function CourseMap({
   if (sdk.isPending)
     return (
       <div className={styles.loading} role="status">
-        지도를 불러오는 중이에요…
+        <BrandLoading compact label="지도를 불러오는 중이에요" />
       </div>
     );
   if (sdk.isError)

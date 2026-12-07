@@ -13,7 +13,7 @@ import {
   Heart,
 } from "lucide-react";
 import { cover, styles } from "./CategoryCover.styles";
-const themes = {
+export const categoryThemes = {
   daily: { label: "일상", icon: House, detail: Sun },
   relationship: { label: "관계", icon: MessagesSquare, detail: Heart },
   work: { label: "직장", icon: BriefcaseBusiness, detail: Coffee },
@@ -21,7 +21,7 @@ const themes = {
   taste: { label: "취향", icon: Headphones, detail: Sparkles },
   travel: { label: "여행", icon: Luggage, detail: Map },
 };
-function themeKey(value: string): keyof typeof themes {
+export function categoryThemeKey(value: string): keyof typeof categoryThemes {
   return value === "relationship" ||
     value === "work" ||
     value === "spending" ||
@@ -31,8 +31,8 @@ function themeKey(value: string): keyof typeof themes {
     : "daily";
 }
 export function CategoryCover({ category }: { category: string }) {
-  const key = themeKey(category);
-  const { label, icon: Icon, detail: Detail } = themes[key];
+  const key = categoryThemeKey(category);
+  const { label, icon: Icon, detail: Detail } = categoryThemes[key];
   return (
     <div className={cover({ category: key })}>
       <span className={styles.label}>{label}의 속마음</span>

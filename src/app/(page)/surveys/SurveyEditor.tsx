@@ -1,12 +1,16 @@
 "use client";
+
+import { BrandLoading } from "@/components/ui/BrandLoading";
 import { useEffect, useRef, useState } from "react";
 import { z } from "zod";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import {
+  Sparkles,
+  PencilLine,
+  ChevronDown,
   ArrowLeft,
   ArrowRight,
-  Check,
   Globe2,
   Link2,
   Plus,
@@ -18,11 +22,17 @@ import { Button } from "@/components/ui/Button";
 import { Input } from "@/components/ui/Input";
 import { useToast } from "@/components/ui/ToastProvider";
 import { useAuth } from "@/components/domain/auth/AuthProvider";
-import { CategoryCover } from "@/components/domain/surveys/CategoryCover";
+import {
+  CategoryCover,
+  categoryThemeKey,
+} from "@/components/domain/surveys/CategoryCover";
+import { SurveyCategory, SurveyCategoryBadge } from "./SurveyCategory";
+import { categoryStyles } from "./SurveyCategory.styles";
 import { useChoiceCategories } from "../hooks/use-choice-categories";
 import { choiceHubStyles as layout } from "@/components/domain/choices/ChoiceHub/styles";
 import { styles, option, chip } from "./Survey.styles";
 import { wizard } from "./SurveyEditor.styles";
+import { SurveyAiDraft } from "./SurveyAiDraft";
 import { useCreateSurvey } from "./hooks";
 import { questionSchema, surveyCreateSchema, type SurveyCreate } from "./type";
 
@@ -70,6 +80,9 @@ export default function SurveyEditor() {
     questions: [{ title: "", options: ["", ""] }],
   });
   const [step, setStep] = useState(0);
+  const [creationMode, setCreationMode] = useState<"ai" | "manual" | null>(
+    null,
+  );
   const [current, setCurrent] = useState(0);
   const [error, setError] = useState("");
   const heading = useRef<HTMLHeadingElement>(null);
@@ -171,6 +184,7 @@ export default function SurveyEditor() {
   function submit(e: React.FormEvent) {
     e.preventDefault();
     if (busy) return;
+    if (step === 1 && creationMode !== "manual") return;
     if (step < 5) {
       next();
       return;
@@ -206,7 +220,7 @@ export default function SurveyEditor() {
           속마음
         </Link>
         {!isReady || !restored || categories.isPending ? (
-          <div className={styles.skeleton} />
+          <BrandLoading />
         ) : !user ? (
           <div className={styles.state}>
             <p>로그인이 필요해요.</p>
@@ -222,13 +236,23 @@ export default function SurveyEditor() {
         ) : (
           <form onSubmit={submit} className={wizard.form}>
             <div className={styles.between}>
-              <span className={styles.small}>질문 묶음 만들기</span>
+              <SurveyCategoryBadge
+                category={form.category}
+                label={
+                  categories.data?.find((item) => item.code === form.category)
+                    ?.label
+                }
+              />
               <span className={styles.small}>
                 {step + 1} / {steps.length} · {steps[step]}
               </span>
             </div>
             <progress
-              className={styles.progress}
+              className={categoryStyles.progress({
+                category: form.category
+                  ? categoryThemeKey(form.category)
+                  : undefined,
+              })}
               max={steps.length}
               value={step + 1}
               aria-label="작성 진행률"
@@ -245,51 +269,116 @@ export default function SurveyEditor() {
                   tabIndex={-1}
                   className={wizard.heading}
                 >
-                  {headings[step]}
+                  {step === 1 ? "어떻게 시작할까요?" : headings[step]}
                 </h1>
                 {step === 0 && (
                   <div className={wizard.categories}>
                     {categories.data
                       ?.filter((c) => c.enabled)
                       .map((c) => (
-                        <button
-                          type="button"
+                        <SurveyCategory
                           key={c.code}
-                          className={wizard.category({
-                            selected: form.category === c.code,
-                          })}
-                          aria-label={c.label}
-                          aria-pressed={form.category === c.code}
-                          onClick={() => {
+                          category={c.code}
+                          label={c.label}
+                          isSelected={form.category === c.code}
+                          onSelect={() => {
                             setForm({ ...form, category: c.code });
                             setError("");
                           }}
-                        >
-                          <CategoryCover category={c.code} />
-                          {form.category === c.code && (
-                            <Check className={wizard.check} size={18} />
-                          )}
-                        </button>
+                        />
                       ))}
                   </div>
                 )}
                 {step === 1 && (
-                  <label className={styles.field}>
-                    <span className={styles.label}>제목</span>
-                    <Input
-                      value={form.title}
-                      maxLength={200}
-                      placeholder="친구 사이, 어디까지 괜찮아?"
-                      onChange={(e) =>
-                        setForm({ ...form, title: e.target.value })
+                  <div className={wizard.methods} aria-label="작성 방법">
+                    {(["ai", "manual"] as const).map((mode) => (
+                      <button
+                        type="button"
+                        key={mode}
+                        className={wizard.method({
+                          selected: creationMode === mode,
+                        })}
+                        aria-expanded={creationMode === mode}
+                        aria-controls={`creation-${mode}`}
+                        onClick={() => {
+                          setCreationMode(creationMode === mode ? null : mode);
+                          setError("");
+                        }}
+                      >
+                        <span className={wizard.methodIcon}>
+                          {mode === "ai" ? (
+                            <Sparkles size={22} />
+                          ) : (
+                            <PencilLine size={22} />
+                          )}
+                        </span>
+                        <span className={wizard.methodText}>
+                          <span className={wizard.methodTitle}>
+                            {mode === "ai"
+                              ? "AI로 초안 만들기"
+                              : "직접 작성하기"}
+                          </span>
+                          <span className={wizard.methodCaption}>
+                            {mode === "ai"
+                              ? "주제부터 가볍게 시작"
+                              : "내가 생각한 질문으로"}
+                          </span>
+                        </span>
+                        <ChevronDown
+                          size={18}
+                          className={wizard.chevron({
+                            expanded: creationMode === mode,
+                          })}
+                        />
+                      </button>
+                    ))}
+                  </div>
+                )}
+                {step === 1 && (
+                  <div id="creation-ai" hidden={creationMode !== "ai"}>
+                    <SurveyAiDraft
+                      key={form.category}
+                      category={form.category}
+                      hasContent={
+                        !!(
+                          form.title.trim() ||
+                          form.description.trim() ||
+                          form.questions.some(
+                            (item) =>
+                              item.title.trim() ||
+                              item.options.some((value) => value.trim()),
+                          )
+                        )
                       }
-                      aria-invalid={!!error}
-                      aria-describedby={error ? "editor-error" : undefined}
+                      onApply={(draft) => {
+                        setForm((previous) => ({ ...previous, ...draft }));
+                        setCurrent(0);
+                        setError("");
+                        setCreationMode("manual");
+                        move(3);
+                      }}
                     />
-                    <span className={wizard.counter}>
-                      {form.title.length}/200
-                    </span>
-                  </label>
+                  </div>
+                )}
+                {step === 1 && (
+                  <div id="creation-manual" hidden={creationMode !== "manual"}>
+                    <label className={styles.field}>
+                      <span className={styles.label}>제목</span>
+                      <Input
+                        value={form.title}
+                        maxLength={200}
+                        placeholder="친구 사이, 어디까지 괜찮아?"
+                        onChange={(e) =>
+                          setForm({ ...form, title: e.target.value })
+                        }
+                        aria-invalid={!!error}
+                        aria-describedby={error ? "editor-error" : undefined}
+                      />
+                      <span className={wizard.counter}>
+                        {form.title.length}/200
+                      </span>
+                    </label>
+                  </div>
                 )}
                 {step === 2 && (
                   <label className={styles.field}>
@@ -516,7 +605,7 @@ export default function SurveyEditor() {
                 {error}
               </p>
             )}
-            <div className={wizard.footer}>
+            <div className={step === 1 ? wizard.titleFooter : wizard.footer}>
               <Button
                 variant="ghost"
                 disabled={step === 0 || busy}
@@ -525,21 +614,23 @@ export default function SurveyEditor() {
                 <ArrowLeft size={16} />
                 이전
               </Button>
-              <Button
-                type="submit"
-                isPending={create.isPending}
-                disabled={create.isSuccess}
-                loadingText="게시 중…"
-              >
-                {step === 5
-                  ? "게시하기"
-                  : step === 2 && !form.description.trim()
-                    ? "건너뛰기"
-                    : step === 4
-                      ? "확인하기"
-                      : "다음"}
-                {step < 5 && <ArrowRight size={16} />}
-              </Button>
+              {(step !== 1 || creationMode === "manual") && (
+                <Button
+                  type="submit"
+                  isPending={create.isPending}
+                  disabled={create.isSuccess}
+                  loadingText="게시 중…"
+                >
+                  {step === 5
+                    ? "게시하기"
+                    : step === 2 && !form.description.trim()
+                      ? "건너뛰기"
+                      : step === 4
+                        ? "확인하기"
+                        : "다음"}
+                  {step < 5 && <ArrowRight size={16} />}
+                </Button>
+              )}
             </div>
           </form>
         )}

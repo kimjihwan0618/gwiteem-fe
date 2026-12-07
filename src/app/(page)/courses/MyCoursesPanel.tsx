@@ -1,5 +1,7 @@
 "use client";
 
+import { BrandLoading } from "@/components/ui/BrandLoading";
+
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import { Bookmark, Footprints } from "lucide-react";
@@ -66,7 +68,7 @@ export function MyCoursesPanel() {
         </div>
       ) : !isReady || query.isPending ? (
         <div className={styles.loading} role="status">
-          코스를 불러오는 중이에요…
+          <BrandLoading compact label="코스를 불러오는 중이에요" />
         </div>
       ) : query.isError ? (
         <div className={styles.state} role="alert">

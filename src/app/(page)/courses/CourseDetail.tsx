@@ -1,4 +1,6 @@
 "use client";
+
+import { BrandLoading } from "@/components/ui/BrandLoading";
 import { useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
@@ -64,7 +66,9 @@ export function CourseDetail({ id }: { id: number }) {
         ← 발걸음 목록
       </Link>
       {query.isPending ? (
-        <div className={styles.loading}>코스를 불러오는 중이에요…</div>
+        <div className={styles.loading}>
+          <BrandLoading compact label="코스를 불러오는 중이에요" />
+        </div>
       ) : query.isError || !course ? (
         <div className={styles.state} role="alert">
           {query.error?.message ?? "코스를 찾을 수 없어요."}

@@ -1,1 +1,5 @@
-export { CategoryCover } from "./CategoryCover";
+export {
+  CategoryCover,
+  categoryThemes,
+  categoryThemeKey,
+} from "./CategoryCover";

@@ -1,8 +1,8 @@
+import { BrandSpinner } from "@/components/ui/BrandLoading";
 import type { ButtonHTMLAttributes } from "react";
 import type { VariantProps } from "class-variance-authority";
-import { LoaderCircle } from "lucide-react";
 import { cn } from "@/lib/cn";
-import { buttonStyles, buttonVariants } from "./styles";
+import { buttonVariants } from "./styles";
 
 export { buttonVariants } from "./styles";
 
@@ -33,7 +33,7 @@ export function Button({
       aria-busy={isPending}
       {...props}
     >
-      {isPending && <LoaderCircle size={17} className={buttonStyles.loader} />}
+      {isPending && <BrandSpinner />}
       {isPending && loadingText ? loadingText : children}
     </button>
   );

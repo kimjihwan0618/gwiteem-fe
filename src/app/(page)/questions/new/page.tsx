@@ -3,7 +3,7 @@ import NewQuestionPage from "../../surveys/SurveyEditor";
 
 export const metadata = pageMetadata(
   "질문 묶음 만들기 | 귀띔",
-  "궁금한 질문을 묶어 공개하거나 링크로 공유하고 사람들의 생각을 모아보세요.",
+  "직접 작성하거나 AI로 질문 묶음 초안을 만들고, 내용을 확인한 뒤 공개하거나 링크로 공유해 보세요.",
   "/questions/new",
   false,
 );

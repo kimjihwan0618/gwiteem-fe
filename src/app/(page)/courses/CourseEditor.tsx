@@ -1,4 +1,6 @@
 "use client";
+
+import { BrandLoading } from "@/components/ui/BrandLoading";
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
@@ -28,7 +30,9 @@ export function CourseEditPage({ id }: { id: number }) {
   if (query.isPending)
     return (
       <PageShell>
-        <div className={styles.loading}>코스를 불러오는 중이에요…</div>
+        <div className={styles.loading}>
+          <BrandLoading compact label="코스를 불러오는 중이에요" />
+        </div>
       </PageShell>
     );
   if (query.isError)

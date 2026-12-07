@@ -1,4 +1,6 @@
 "use client";
+
+import { BrandLoading } from "@/components/ui/BrandLoading";
 import { Suspense } from "react";
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
@@ -25,7 +27,7 @@ import { useSurveys, useSurveyGuestMigration } from "./hooks";
 
 export default function SurveyHome() {
   return (
-    <Suspense fallback={<div className={styles.skeleton} />}>
+    <Suspense fallback={<BrandLoading />}>
       <Content />
     </Suspense>
   );
@@ -177,8 +179,7 @@ function Content() {
               </div>
             ) : list.isPending ? (
               <div className={styles.grid}>
-                <div className={styles.skeleton} />
-                <div className={styles.skeleton} />
+                <BrandLoading />
               </div>
             ) : list.isError && !list.data ? (
               <div className={styles.state}>
