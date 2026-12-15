@@ -1,4 +1,6 @@
 export const queryKeys = {
+  waitingPhone: (id: string | number | null) =>
+    ["waiting", "phone", id] as const,
   surveys: {
     all: ["surveys"] as const,
     list: (query: string, userId: string | number | null) =>

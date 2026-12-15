@@ -1,6 +1,6 @@
 "use client";
 
-import { ChevronDown, LogOut, UserRound } from "lucide-react";
+import { Bell, ChevronDown, LogOut, UserRound } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useId, useRef, useState } from "react";
@@ -87,6 +87,13 @@ export function ProfileMenu() {
               className={profileMenuStyles.action}
             >
               <UserRound size={17} /> 마이
+            </Link>
+            <Link
+              href="/?view=my&section=waiting"
+              onClick={() => setOpen(false)}
+              className={profileMenuStyles.action}
+            >
+              <Bell size={17} /> 내 기다림
             </Link>
             <Link
               href="/settings"

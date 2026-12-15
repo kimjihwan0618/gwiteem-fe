@@ -24,6 +24,11 @@ export const option = cva(
   },
 );
 export const styles = {
+  myIcon:
+    "mb-4 grid size-11 place-items-center rounded-xl bg-brand-50 text-brand-700",
+  myMenu: "grid gap-4 md:grid-cols-3",
+  myItem:
+    "focus-ring grid content-start gap-1 rounded-2xl border border-border bg-surface p-6 text-ink transition hover:border-brand-300 hover:bg-brand-50",
   stack: "space-y-5",
   grid: "grid gap-5 sm:grid-cols-2",
   card: "flex min-w-0 flex-col gap-4 rounded-2xl border border-border bg-surface p-5 shadow-card",

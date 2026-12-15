@@ -8,10 +8,10 @@ export const appHeaderStyles = {
   container:
     "mx-auto flex max-w-7xl flex-wrap items-center gap-x-12 px-5 pt-4 sm:px-8 sm:pt-0",
   logo: "focus-ring shrink-0 rounded-lg sm:py-5",
-  nav: "relative order-last mt-3 grid w-full grid-cols-3 sm:order-none sm:mt-0 sm:w-72 sm:self-stretch",
-  navIcon: "sm:hidden",
+  nav: "relative order-last mt-3 grid w-full grid-cols-4 md:order-none md:mt-0 md:w-80 md:self-stretch",
+  navIcon: "hidden min-[370px]:inline md:hidden",
   indicator:
-    "pointer-events-none absolute bottom-0 left-0 h-0.5 w-1/3 rounded-full bg-brand-600 transition-transform duration-300",
+    "pointer-events-none absolute bottom-0 left-0 h-0.5 w-1/4 rounded-full bg-brand-600 transition-transform duration-300",
   navPlaceholder: "h-14 w-72",
   actions: "ml-auto flex min-h-10 items-center gap-2",
   loginLink:

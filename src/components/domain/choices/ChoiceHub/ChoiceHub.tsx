@@ -15,7 +15,7 @@ import { AppHeader } from "@/components/layout/AppHeader";
 import { ScrollToTop } from "@/components/ui/ScrollToTop";
 import { SiteFooter } from "@/components/layout/SiteFooter";
 import { Button, buttonVariants } from "@/components/ui/Button";
-import { ArrowUpRight, Footprints, Plus, Settings } from "lucide-react";
+import { ArrowUpRight, Plus, Settings } from "lucide-react";
 import Link from "next/link";
 
 import { cn } from "@/lib/cn";
@@ -312,27 +312,7 @@ export function ChoiceHub(props: ChoiceHubProps) {
                       )}
                     </>
                   )}
-                </section>{" "}
-                <aside className={refreshStyles.aside}>
-                  <div className={refreshStyles.asideIcon}>
-                    <Footprints size={23} />
-                  </div>
-                  <p className={refreshStyles.eyebrow}>새롭게 만날 귀띔</p>
-                  <h2 className={refreshStyles.asideTitle}>
-                    생각을 나누고,
-                    <br />
-                    좋은 곳을 잇다.
-                  </h2>
-                  <p className={refreshStyles.asideText}>
-                    나만 아는 장소들을 엮어
-                    <br />
-                    함께 걷고 싶은 코스로.
-                  </p>
-                  <Link href="/courses" className={refreshStyles.asideLink}>
-                    발걸음 둘러보기
-                    <ArrowUpRight size={16} />
-                  </Link>
-                </aside>
+                </section>
               </div>
             </div>
           </>

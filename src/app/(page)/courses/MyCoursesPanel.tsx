@@ -24,20 +24,7 @@ export function MyCoursesPanel() {
     router.replace(`/?${next}`, { scroll: false });
   };
   return (
-    <section className={styles.mySection} aria-labelledby="my-courses-heading">
-      <div className={styles.stopHeading}>
-        <div>
-          <h2 id="my-courses-heading" className={styles.sectionTitle}>
-            내 발걸음
-          </h2>
-          <p className={styles.small}>
-            직접 만든 코스와 다시 가고 싶은 곳을 모아 보세요.
-          </p>
-        </div>
-        <Link href="/courses" className={styles.link}>
-          코스 둘러보기 →
-        </Link>
-      </div>
+    <section className={styles.mySection} aria-label="내 발걸음">
       <div className={styles.filters} role="group" aria-label="내 코스 구분">
         <button
           type="button"
@@ -81,15 +68,9 @@ export function MyCoursesPanel() {
         <div className={styles.state}>
           <p>
             {scope === "mine"
-              ? "아직 만든 코스가 없어요. 나만의 발걸음을 남겨 보세요."
-              : "저장한 코스가 없어요. 마음에 드는 코스의 저장 버튼을 눌러 보세요."}
+              ? "아직 만든 코스가 없어요."
+              : "저장한 코스가 없어요."}
           </p>
-          <Link
-            href={scope === "mine" ? "/courses/new" : "/courses"}
-            className={styles.link}
-          >
-            {scope === "mine" ? "코스 만들기" : "코스 발견하기"}
-          </Link>
         </div>
       ) : (
         <div className={styles.grid}>
