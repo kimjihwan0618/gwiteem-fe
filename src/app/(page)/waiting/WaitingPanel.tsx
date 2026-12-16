@@ -1,4 +1,9 @@
 "use client";
+import {
+  releasePreview,
+  useReleasePreview,
+} from "@/app/(page)/hooks/use-release-preview";
+
 import { useState, useEffect } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
@@ -86,6 +91,7 @@ function List({
   profile: boolean;
 }) {
   const toast = useToast();
+  const preparing = useReleasePreview();
   const [rules, setRules] = useState<Rule[]>();
   const [now, clock] = useState(0);
   const router = useRouter();
@@ -110,7 +116,7 @@ function List({
           );
         } else items = rulesSchema.parse(JSON.parse(saved));
         setRules(items);
-        if (saved === null)
+        if (!releasePreview && saved === null)
           localStorage.setItem(storageKey, JSON.stringify(items));
       } catch {
         setRules([]);
@@ -127,16 +133,18 @@ function List({
       window.removeEventListener("storage", load);
     };
   }, [storageKey, toast]);
-  const { status } = useAccount(!profile && !selected);
+  const { status } = useAccount(!releasePreview && !profile && !selected);
   const allowed = (r: Rule) =>
-    !status.isError &&
-    !!destination(
-      status.data,
-      r.channel === "이메일" ? "email" : "phone",
-      r.recipientId,
-    );
+    releasePreview ||
+    (!status.isError &&
+      !!destination(
+        status.data,
+        r.channel === "이메일" ? "email" : "phone",
+        r.recipientId,
+      ));
   if (!rules) return <BrandLoading />;
   function save(items: Rule[], message: string) {
+    if (releasePreview) return preparing();
     try {
       localStorage.setItem(storageKey, JSON.stringify(items));
     } catch {
@@ -170,7 +178,9 @@ function List({
           </h1>
         </div>
         <p className={s.caption}>
-          미리보기 · 이 브라우저에만 저장되며 실제 알림은 발송되지 않아요.
+          {releasePreview
+            ? "미리보기 · 기다림 등록과 알림 발송은 준비 중이에요."
+            : "미리보기 · 이 브라우저에만 저장되며 실제 알림은 발송되지 않아요."}
         </p>
       </div>
       {draft ? (
@@ -259,7 +269,7 @@ function List({
                       role="switch"
                       aria-checked={active}
                       aria-label={r.kind + " 알림"}
-                      disabled={expired(r)}
+                      disabled={!releasePreview && expired(r)}
                       onClick={() =>
                         !allowed(r)
                           ? router.push(pathFor(r.kind))
@@ -288,7 +298,9 @@ function List({
                     <Button
                       size="sm"
                       variant="secondary"
-                      disabled={!active || reached || remaining > 0}
+                      disabled={
+                        !releasePreview && (!active || reached || remaining > 0)
+                      }
                       onClick={() =>
                         update(
                           {
@@ -322,7 +334,9 @@ function List({
                       <Button
                         size="sm"
                         variant="ghost"
-                        onClick={() => remove(r)}
+                        onClick={() =>
+                          releasePreview ? preparing() : remove(r)
+                        }
                       >
                         삭제
                       </Button>

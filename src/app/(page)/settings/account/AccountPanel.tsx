@@ -1,4 +1,9 @@
 "use client";
+import {
+  releasePreview,
+  useReleasePreview,
+} from "@/app/(page)/hooks/use-release-preview";
+
 import { useState } from "react";
 import Link from "next/link";
 import { useAuth } from "@/components/domain/auth/AuthProvider";
@@ -63,6 +68,7 @@ function Editor({
   );
 }
 export function AccountPanel() {
+  const preparing = useReleasePreview();
   const { user, isReady } = useAuth();
   const { status, nickname } = useAccount();
   const [editing, setEditing] = useState<ContactKind | null>(null);
@@ -110,6 +116,7 @@ export function AccountPanel() {
           className={s.row}
           onSubmit={(e) => {
             e.preventDefault();
+            if (releasePreview) return preparing();
             if (
               name?.trim() &&
               name.trim() !== a.nickname &&
@@ -138,7 +145,10 @@ export function AccountPanel() {
             type="submit"
             className={s.save}
             disabled={
-              !name?.trim() || name.trim() === a.nickname || nickname.isPending
+              !releasePreview &&
+              (!name?.trim() ||
+                name.trim() === a.nickname ||
+                nickname.isPending)
             }
           >
             저장
@@ -171,7 +181,9 @@ export function AccountPanel() {
                 <Button
                   variant="secondary"
                   disabled={!!editing}
-                  onClick={() => setEditing(kind)}
+                  onClick={() =>
+                    releasePreview ? preparing() : setEditing(kind)
+                  }
                 >
                   {a[kind] ? "변경" : "추가 인증"}
                 </Button>

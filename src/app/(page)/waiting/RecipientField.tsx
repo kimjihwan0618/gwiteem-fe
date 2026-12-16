@@ -1,3 +1,7 @@
+import {
+  releasePreview,
+  useReleasePreview,
+} from "@/app/(page)/hooks/use-release-preview";
 import { PhoneCode } from "@/components/domain/auth/PhoneCode";
 import { Button } from "@/components/ui/Button";
 import { destination } from "@/app/(page)/type/account";
@@ -20,6 +24,13 @@ export function RecipientField({
   const { status, kind, request, address } = auth;
   const email = kind === "email";
   const label = email ? "이메일" : "휴대전화";
+  const preparing = useReleasePreview();
+  if (releasePreview)
+    return (
+      <Button type="button" variant="secondary" onClick={preparing}>
+        {label} 인증
+      </Button>
+    );
   if (status.isPending) return <p role="status">수신처 확인 중…</p>;
   if (status.isError)
     return (

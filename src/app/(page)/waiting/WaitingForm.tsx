@@ -1,3 +1,7 @@
+import {
+  releasePreview,
+  useReleasePreview,
+} from "@/app/(page)/hooks/use-release-preview";
 import { useState } from "react";
 import { useRecipient } from "./hooks";
 import { RecipientField } from "./RecipientField";
@@ -34,7 +38,8 @@ export function WaitingForm({
   const [today] = useState(() => day(Date.now()));
   const [r, set] = useState(draft);
   const [receive, next] = useState(false);
-  const auth = useRecipient(r, receive);
+  const preparing = useReleasePreview();
+  const auth = useRecipient(r, receive && !releasePreview);
   const [changing, change] = useState(false);
   const blocked =
     receive &&
@@ -117,9 +122,11 @@ export function WaitingForm({
         </a>
       </details>
       <form
+        noValidate={releasePreview && receive}
         className={s.stack}
         onSubmit={(e) => {
           e.preventDefault();
+          if (receive && releasePreview) return preparing();
           if (blocked) return;
           if (receive) onSave(r);
           else next(true);
@@ -344,7 +351,10 @@ export function WaitingForm({
           </Button>
           <Button
             type="submit"
-            disabled={blocked || (r.kind === kinds[2] && r.start >= r.end)}
+            disabled={
+              !(releasePreview && receive) &&
+              (blocked || (r.kind === kinds[2] && r.start >= r.end))
+            }
           >
             {receive ? (r.id ? "변경 저장" : "기다림 등록") : "수신 설정으로"}
           </Button>
