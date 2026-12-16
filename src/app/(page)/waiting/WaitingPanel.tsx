@@ -17,7 +17,8 @@ import { ConfirmDialog } from "@/components/ui/ConfirmDialog";
 import { useToast } from "@/components/ui/ToastProvider";
 import { refreshStyles } from "@/components/domain/choices/ChoiceHub/Refresh.styles";
 import { choiceHubStyles } from "@/components/domain/choices/ChoiceHub/styles";
-import { useWaitingPhone } from "./hooks";
+import { useAccount } from "@/app/(page)/hooks/use-account";
+import { destination } from "@/app/(page)/type/account";
 import { WaitingForm } from "./WaitingForm";
 import {
   day,
@@ -126,11 +127,14 @@ function List({
       window.removeEventListener("storage", load);
     };
   }, [storageKey, toast]);
-  const { status } = useWaitingPhone(
-    !profile && !selected && !!rules?.some((r) => r.channel !== "이메일"),
-  );
+  const { status } = useAccount(!profile && !selected);
   const allowed = (r: Rule) =>
-    r.channel === "이메일" || (!!status.data && !status.isError);
+    !status.isError &&
+    !!destination(
+      status.data,
+      r.channel === "이메일" ? "email" : "phone",
+      r.recipientId,
+    );
   if (!rules) return <BrandLoading />;
   function save(items: Rule[], message: string) {
     try {
@@ -270,7 +274,7 @@ function List({
                         : !allowed(r)
                           ? status.isPending
                             ? "확인 중"
-                            : "번호 인증"
+                            : "수신처 인증"
                           : active
                             ? "ON"
                             : "OFF"}

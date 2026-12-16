@@ -34,6 +34,8 @@ export async function POST(request: Request) {
         method: "POST",
         body: JSON.stringify({
           email: parsed.data.email,
+          phone: parsed.data.phone,
+          ticket: parsed.data.ticket,
           password: parsed.data.password,
           nickname: parsed.data.nickname,
         }),

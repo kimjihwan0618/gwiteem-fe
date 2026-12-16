@@ -45,6 +45,7 @@ const rule = z.object({
   start: z.string(),
   end: z.string(),
   channel: z.string(),
+  recipientId: z.number().int().positive().optional(),
   limit: z.number().int().positive().max(10),
   interval: z.literal(intervals).default(30),
   once: z.boolean(),

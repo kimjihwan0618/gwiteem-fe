@@ -1,6 +1,11 @@
 "use client";
 
 import {
+  PhoneCode,
+  VerificationChoice,
+} from "@/components/domain/auth/PhoneCode";
+import { usePhoneCode } from "@/app/(page)/hooks/use-phone-code";
+import {
   CheckCircle2,
   Eye,
   EyeOff,
@@ -53,6 +58,12 @@ export function PasswordResetForm({
   >;
 }) {
   const verificationTimer = useVerificationTimer();
+  const [mobile, setMobile] = useState(false);
+  const [proof, setProof] = useState<{ phone: string; ticket: string } | null>(
+    null,
+  );
+  const sms = usePhoneCode("reset");
+
   const [email, setEmail] = useState("");
   const [verificationCode, setVerificationCode] = useState("");
   const [hasSentCode, setHasSentCode] = useState(false);
@@ -63,15 +74,18 @@ export function PasswordResetForm({
 
   const isEmailValid = emailCodeSendRequestSchema.safeParse({ email }).success;
   const isEmailVerified = verifiedEmail === email;
+  const verified = mobile ? !!proof : isEmailVerified;
   const doPasswordsMatch =
     newPassword.length > 0 && newPassword === passwordConfirmation;
   const canResetPassword =
-    isEmailVerified &&
+    verified &&
     isPasswordValid(newPassword) &&
     doPasswordsMatch &&
     !resetPasswordMutation.isPending;
 
   function changeEmail(nextEmail: string) {
+    sendCodeMutation.reset();
+    confirmCodeMutation.reset();
     setEmail(nextEmail);
     if (nextEmail === email) return;
     setHasSentCode(false);
@@ -82,6 +96,7 @@ export function PasswordResetForm({
 
   function sendResetCode() {
     if (!isEmailValid) return;
+    confirmCodeMutation.reset();
     sendCodeMutation.mutate(
       { email },
       {
@@ -112,7 +127,10 @@ export function PasswordResetForm({
   function submit(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
     if (!canResetPassword) return;
-    resetPasswordMutation.mutate({ email, newPassword });
+    resetPasswordMutation.mutate({
+      ...(mobile && proof ? proof : { email }),
+      newPassword,
+    });
   }
 
   return (
@@ -120,93 +138,156 @@ export function PasswordResetForm({
       <div className={passwordResetFormStyles.intro}>
         <h1 className={passwordResetFormStyles.title}>비밀번호 재설정</h1>
         <p className={passwordResetFormStyles.description}>
-          이메일 인증 후 새 비밀번호를 설정하세요.
+          이메일 또는 휴대전화 인증 후 새 비밀번호를 설정하세요.
         </p>
       </div>
 
       <form onSubmit={submit} className={passwordResetFormStyles.form}>
-        <label className={passwordResetFormStyles.field}>
-          <span className={passwordResetFormStyles.label}>이메일</span>
-          <div className={passwordResetFormStyles.inputActionRow}>
-            <div className={passwordResetFormStyles.fieldControl}>
-              <Mail className={passwordResetFormStyles.fieldIcon} size={18} />
-              <Input
-                name="email"
-                type="email"
-                required
-                value={email}
-                onChange={(event) => changeEmail(event.target.value)}
-                autoComplete="email"
-                placeholder="name@example.com"
-                className={passwordResetFormStyles.input}
-              />
+        <VerificationChoice
+          mobile={mobile}
+          disabled={
+            sms.isPending ||
+            sendCodeMutation.isPending ||
+            confirmCodeMutation.isPending
+          }
+          select={(value) => {
+            setMobile(value);
+            setProof(null);
+            sms.reset();
+            changeEmail("");
+            sendCodeMutation.reset();
+            confirmCodeMutation.reset();
+          }}
+        />
+        {mobile ? (
+          proof ? (
+            <div>
+              <p className={passwordResetFormStyles.verifiedMessage}>
+                휴대전화 인증 완료 · 010-****-{proof.phone.slice(-4)}
+              </p>
+              <Button
+                type="button"
+                variant="ghost"
+                onClick={() => setProof(null)}
+              >
+                다시 인증
+              </Button>
             </div>
-            <Button
-              type="button"
-              variant="secondary"
-              className={passwordResetFormStyles.actionButton}
-              disabled={!isEmailValid || isEmailVerified}
-              isPending={sendCodeMutation.isPending}
-              loadingText="발송 중"
-              onClick={sendResetCode}
-            >
-              {hasSentCode ? "재발송" : "인증번호 받기"}
-            </Button>
-          </div>
-        </label>
-
-        {hasSentCode && !isEmailVerified && (
-          <div className={passwordResetFormStyles.verificationBlock}>
+          ) : (
+            <PhoneCode request={sms} onVerified={setProof} />
+          )
+        ) : (
+          <>
             <label className={passwordResetFormStyles.field}>
-              <span className={passwordResetFormStyles.label}>인증번호</span>
+              <span className={passwordResetFormStyles.label}>이메일</span>
               <div className={passwordResetFormStyles.inputActionRow}>
                 <div className={passwordResetFormStyles.fieldControl}>
-                  <KeyRound
+                  <Mail
                     className={passwordResetFormStyles.fieldIcon}
                     size={18}
                   />
                   <Input
-                    name="verificationCode"
-                    value={verificationCode}
-                    onChange={(event) =>
-                      setVerificationCode(event.target.value)
+                    name="email"
+                    type="email"
+                    disabled={
+                      sendCodeMutation.isPending ||
+                      confirmCodeMutation.isPending
                     }
-                    inputMode="numeric"
-                    autoComplete="one-time-code"
-                    placeholder="인증번호 입력"
-                    className={passwordResetFormStyles.codeInput}
+                    required
+                    value={email}
+                    onChange={(event) => changeEmail(event.target.value)}
+                    autoComplete="email"
+                    placeholder="name@example.com"
+                    className={passwordResetFormStyles.input}
                   />
-                  <span className={passwordResetFormStyles.timer}>
-                    {formatVerificationTime(verificationTimer.remainingSeconds)}
-                  </span>
                 </div>
                 <Button
                   type="button"
+                  variant="secondary"
                   className={passwordResetFormStyles.actionButton}
                   disabled={
-                    !verificationCode.trim() ||
-                    verificationTimer.remainingSeconds <= 0
+                    !isEmailValid ||
+                    isEmailVerified ||
+                    confirmCodeMutation.isPending
                   }
-                  isPending={confirmCodeMutation.isPending}
-                  loadingText="확인 중"
-                  onClick={confirmResetCode}
+                  isPending={sendCodeMutation.isPending}
+                  loadingText="발송 중"
+                  onClick={sendResetCode}
                 >
-                  인증 확인
+                  {hasSentCode ? "재발송" : "인증번호 받기"}
                 </Button>
               </div>
             </label>
-            {verificationTimer.remainingSeconds <= 0 && (
-              <p className={passwordResetFormStyles.expiredMessage}>
-                인증번호가 만료되었습니다. 다시 발송해 주세요.
+
+            {hasSentCode && !isEmailVerified && (
+              <div className={passwordResetFormStyles.verificationBlock}>
+                <label className={passwordResetFormStyles.field}>
+                  <span className={passwordResetFormStyles.label}>
+                    인증번호
+                  </span>
+                  <div className={passwordResetFormStyles.inputActionRow}>
+                    <div className={passwordResetFormStyles.fieldControl}>
+                      <KeyRound
+                        className={passwordResetFormStyles.fieldIcon}
+                        size={18}
+                      />
+                      <Input
+                        name="verificationCode"
+                        value={verificationCode}
+                        onChange={(event) =>
+                          setVerificationCode(event.target.value)
+                        }
+                        inputMode="numeric"
+                        autoComplete="one-time-code"
+                        placeholder="인증번호 입력"
+                        className={passwordResetFormStyles.codeInput}
+                      />
+                      <span className={passwordResetFormStyles.timer}>
+                        {formatVerificationTime(
+                          verificationTimer.remainingSeconds,
+                        )}
+                      </span>
+                    </div>
+                    <Button
+                      type="button"
+                      className={passwordResetFormStyles.actionButton}
+                      disabled={
+                        sendCodeMutation.isPending ||
+                        !verificationCode.trim() ||
+                        verificationTimer.remainingSeconds <= 0
+                      }
+                      isPending={confirmCodeMutation.isPending}
+                      loadingText="확인 중"
+                      onClick={confirmResetCode}
+                    >
+                      인증 확인
+                    </Button>
+                  </div>
+                </label>
+                {verificationTimer.remainingSeconds <= 0 && (
+                  <p className={passwordResetFormStyles.expiredMessage}>
+                    인증번호가 만료되었습니다. 다시 발송해 주세요.
+                  </p>
+                )}
+              </div>
+            )}
+
+            {isEmailVerified && (
+              <p className={passwordResetFormStyles.verifiedMessage}>
+                <CheckCircle2 size={15} /> 이메일 인증이 완료되었습니다.
               </p>
             )}
-          </div>
-        )}
-
-        {isEmailVerified && (
-          <p className={passwordResetFormStyles.verifiedMessage}>
-            <CheckCircle2 size={15} /> 이메일 인증이 완료되었습니다.
-          </p>
+            {!isEmailVerified &&
+              (sendCodeMutation.error || confirmCodeMutation.error) && (
+                <p
+                  role="alert"
+                  className={passwordResetFormStyles.expiredMessage}
+                >
+                  {sendCodeMutation.error?.message ??
+                    confirmCodeMutation.error?.message}
+                </p>
+              )}
+          </>
         )}
 
         <label className={passwordResetFormStyles.field}>
@@ -279,9 +360,9 @@ export function PasswordResetForm({
         >
           비밀번호 변경
         </Button>
-        {!isEmailVerified && (
+        {!verified && (
           <p className={passwordResetFormStyles.submitHint}>
-            이메일 인증을 완료하면 비밀번호를 변경할 수 있습니다.
+            인증을 완료하면 비밀번호를 변경할 수 있습니다.
           </p>
         )}
       </form>

@@ -1,42 +1,10 @@
-import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import { z } from "zod";
-import { useAuth } from "@/components/domain/auth/AuthProvider";
-import { apiClient } from "@/lib/api/client";
-import { queryKeys } from "@/lib/query-keys";
-
-const path = "/api/auth/phone";
-export function useWaitingPhone(enabled: boolean) {
-  const { user } = useAuth();
-  const client = useQueryClient();
-  const queryKey = queryKeys.waitingPhone(user?.id ?? null);
-  const status = useQuery({
-    queryKey,
-    enabled: enabled && !!user,
-    retry: false,
-    queryFn: async ({ signal }) =>
-      (
-        await apiClient(path, z.string().nullable(), {
-          signal,
-          cache: "no-store",
-        })
-      ).data,
-  });
-  const request = useMutation({
-    retry: false,
-    gcTime: 0,
-    mutationFn: async (body: { phone: string; code?: string }) =>
-      (
-        await apiClient(path, body.code ? z.string() : z.null(), {
-          method: "POST",
-          body,
-        })
-      ).data,
-    onSuccess: async (data) => {
-      if (data) {
-        await client.cancelQueries({ queryKey });
-        client.setQueryData(queryKey, data);
-      }
-    },
-  });
-  return { status, request };
+import { useAccount, useContactCode } from "@/app/(page)/hooks/use-account";
+import { destination } from "@/app/(page)/type/account";
+import type { Rule } from "../model";
+export function useRecipient(rule: Rule, enabled: boolean) {
+  const kind = rule.channel === "이메일" ? "email" : "phone";
+  const { status } = useAccount(enabled);
+  const request = useContactCode("waiting", kind);
+  const address = destination(status.data, kind, rule.recipientId);
+  return { kind, status, request, address } as const;
 }

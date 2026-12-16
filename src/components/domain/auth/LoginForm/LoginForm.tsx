@@ -37,8 +37,11 @@ export function LoginForm({
   function submit(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
     const form = new FormData(event.currentTarget);
+    const id = String(form.get("email")).trim();
     loginMutation.mutate({
-      email: String(form.get("email")),
+      ...(id.includes("@")
+        ? { email: id }
+        : { phone: id.replace(/[- ]/g, "") }),
       password: String(form.get("password")),
       remember: false,
     });
@@ -55,15 +58,17 @@ export function LoginForm({
 
       <form onSubmit={submit} className={loginFormStyles.form}>
         <label className={loginFormStyles.field}>
-          <span className={loginFormStyles.fieldLabel}>이메일</span>
+          <span className={loginFormStyles.fieldLabel}>
+            이메일 또는 휴대전화
+          </span>
           <div className={loginFormStyles.fieldControl}>
             <Mail className={loginFormStyles.fieldIcon} size={18} />
             <Input
               name="email"
-              type="email"
-              autoComplete="email"
+              type="text"
+              autoComplete="username"
               required
-              placeholder="name@example.com"
+              placeholder="이메일 또는 휴대폰 번호"
               className={loginFormStyles.emailInput}
             />
           </div>

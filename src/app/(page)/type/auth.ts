@@ -1,18 +1,35 @@
 import { z } from "zod";
 import { passwordSchema } from "./password";
 
-export const loginRequestSchema = z.object({
-  email: z.string().email(),
-  password: z.string().min(6),
-  remember: z.boolean(),
-});
+export const loginRequestSchema = z
+  .object({
+    email: z.string().email().optional(),
+    phone: z
+      .string()
+      .regex(/^010[0-9]{8}$/)
+      .optional(),
+    password: z.string().min(6),
+    remember: z.boolean(),
+  })
+  .refine((value) => Boolean(value.email) !== Boolean(value.phone));
 
-export const registerRequestSchema = z.object({
-  email: z.string().email(),
-  password: passwordSchema,
-  nickname: z.string().trim().min(1).max(50),
-  remember: z.boolean().default(true),
-});
+export const registerRequestSchema = z
+  .object({
+    email: z.string().email().optional(),
+    phone: z
+      .string()
+      .regex(/^010[0-9]{8}$/)
+      .optional(),
+    ticket: z.string().min(1).optional(),
+    password: passwordSchema,
+    nickname: z.string().trim().min(1).max(50),
+    remember: z.boolean().default(true),
+  })
+  .refine(
+    (value) =>
+      Boolean(value.email) !== Boolean(value.phone) &&
+      (!value.phone || !!value.ticket),
+  );
 
 export const emailCodeSendRequestSchema = z.object({
   email: z.string().email(),
@@ -27,10 +44,21 @@ export const emailCodeConfirmRequestSchema = z.object({
   code: z.string().min(1),
 });
 
-export const passwordResetRequestSchema = z.object({
-  email: z.string().email(),
-  newPassword: passwordSchema,
-});
+export const passwordResetRequestSchema = z
+  .object({
+    email: z.string().email().optional(),
+    phone: z
+      .string()
+      .regex(/^010[0-9]{8}$/)
+      .optional(),
+    ticket: z.string().min(1).optional(),
+    newPassword: passwordSchema,
+  })
+  .refine(
+    (value) =>
+      Boolean(value.email) !== Boolean(value.phone) &&
+      (!value.phone || !!value.ticket),
+  );
 
 export const authUserSchema = z.object({
   id: z.string(),

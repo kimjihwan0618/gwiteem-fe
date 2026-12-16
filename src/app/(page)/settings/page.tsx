@@ -55,13 +55,13 @@ export default function SettingsPage() {
         </section>
         <section className={styles.panel}>
           <h2 className={styles.heading}>서비스 설정</h2>
-          <div className={styles.row}>
+          <Link href="/settings/account" className={styles.link}>
             <span className={styles.inline}>
               <UserRound size={18} />
               계정 관리
             </span>
-            <span className={styles.subtle}>준비 중</span>
-          </div>
+            <ChevronRight size={17} />
+          </Link>
           <div className={styles.row}>
             <span className={styles.inline}>
               <Bell size={18} />
@@ -69,10 +69,6 @@ export default function SettingsPage() {
             </span>
             <span className={styles.subtle}>준비 중</span>
           </div>
-          <p className={styles.copy}>
-            설정 화면을 준비하고 있어요. 약관 및 정책은 로그인 없이 확인할 수
-            있습니다.
-          </p>
         </section>
       </div>
     </PageShell>

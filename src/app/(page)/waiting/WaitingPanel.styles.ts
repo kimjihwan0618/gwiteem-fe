@@ -1,6 +1,7 @@
 import { inputStyles } from "@/components/ui/Input/styles";
 const icon = "grid size-14 shrink-0 place-items-center rounded-xl";
 export const s = {
+  error: "text-sm font-medium text-danger-700",
   section: "mb-9 min-w-0 space-y-5",
   row: "flex flex-wrap items-center justify-between gap-3",
   actions: "flex flex-wrap items-center gap-2",

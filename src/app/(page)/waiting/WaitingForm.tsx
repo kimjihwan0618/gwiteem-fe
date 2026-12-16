@@ -1,6 +1,6 @@
 import { useState } from "react";
-import { useWaitingPhone } from "./hooks";
-import { PhoneVerification } from "./PhoneVerification";
+import { useRecipient } from "./hooks";
+import { RecipientField } from "./RecipientField";
 import { Card } from "@/components/ui/Card";
 import { Button } from "@/components/ui/Button";
 import { Input } from "@/components/ui/Input";
@@ -34,13 +34,11 @@ export function WaitingForm({
   const [today] = useState(() => day(Date.now()));
   const [r, set] = useState(draft);
   const [receive, next] = useState(false);
-  const mobile = r.channel !== "이메일";
-  const auth = useWaitingPhone(receive && mobile);
+  const auth = useRecipient(r, receive);
   const [changing, change] = useState(false);
   const blocked =
     receive &&
-    mobile &&
-    (!auth.status.data ||
+    (!auth.address ||
       auth.status.isError ||
       changing ||
       auth.request.isPending);
@@ -68,6 +66,16 @@ export function WaitingForm({
             if (key === "channel") {
               change(false);
               auth.request.reset();
+              const channel = e.target.value;
+              set({
+                ...r,
+                channel,
+                recipientId:
+                  (channel === "이메일") === (r.channel === "이메일")
+                    ? r.recipientId
+                    : undefined,
+              });
+              return;
             }
             set({ ...r, [key]: e.target.value });
           }}
@@ -145,13 +153,18 @@ export function WaitingForm({
                 "문자",
                 "카카오 알림톡",
               ])}
-              {mobile && (
-                <PhoneVerification
-                  auth={auth}
-                  changing={changing}
-                  onChange={change}
-                />
-              )}
+              <RecipientField
+                key={auth.kind}
+                auth={auth}
+                changing={changing}
+                change={change}
+                id={r.recipientId}
+                select={(recipientId) => {
+                  set({ ...r, recipientId });
+                  change(false);
+                  auth.request.reset();
+                }}
+              />
               {r.channel === "카카오 알림톡" && (
                 <p className={s.caption}>
                   알림톡은 카카오 심사를 통과한 안내만 보낼 수 있어요. 현재는
@@ -286,7 +299,9 @@ export function WaitingForm({
                 </label>
               </div>
               {r.start >= r.end && (
-                <p role="alert">종료 시간은 시작 시간보다 늦어야 해요.</p>
+                <p role="alert" className={s.error}>
+                  종료 시간은 시작 시간보다 늦어야 해요.
+                </p>
               )}
             </>
           ) : (
@@ -322,6 +337,7 @@ export function WaitingForm({
         <div className={s.bottom}>
           <Button
             variant="secondary"
+            disabled={auth.request.isPending}
             onClick={() => (receive ? next(false) : onCancel())}
           >
             이전

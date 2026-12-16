@@ -19,7 +19,7 @@ export async function POST(request: Request) {
       {
         success: false,
         data: null,
-        message: "이메일과 비밀번호를 확인해 주세요.",
+        message: "가입 정보와 비밀번호를 확인해 주세요.",
         code: "INVALID_LOGIN_INPUT",
       },
       { status: 400 },
@@ -34,6 +34,7 @@ export async function POST(request: Request) {
         method: "POST",
         body: JSON.stringify({
           email: parsed.data.email,
+          phone: parsed.data.phone,
           password: parsed.data.password,
         }),
       },

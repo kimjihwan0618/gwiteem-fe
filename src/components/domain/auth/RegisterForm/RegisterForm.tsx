@@ -1,6 +1,11 @@
 "use client";
 
 import {
+  PhoneCode,
+  VerificationChoice,
+} from "@/components/domain/auth/PhoneCode";
+import { usePhoneCode } from "@/app/(page)/hooks/use-phone-code";
+import {
   formatVerificationTime,
   useVerificationTimer,
 } from "@/app/(page)/hooks/use-verification-timer";
@@ -62,6 +67,12 @@ export function RegisterForm({
   >;
 }) {
   const verificationTimer = useVerificationTimer();
+  const [mobile, setMobile] = useState(false);
+  const [proof, setProof] = useState<{ phone: string; ticket: string } | null>(
+    null,
+  );
+  const sms = usePhoneCode("register");
+
   const [showPassword, setShowPassword] = useState(false);
   const [nickname, setNickname] = useState("");
   const [verifiedNickname, setVerifiedNickname] = useState<string | null>(null);
@@ -73,17 +84,20 @@ export function RegisterForm({
 
   const isEmailValid = emailCodeSendRequestSchema.safeParse({ email }).success;
   const isEmailVerified = verifiedEmail === email;
+  const verified = mobile ? !!proof : isEmailVerified;
   const normalizedNickname = nickname.trim();
   const isNicknameValid =
     normalizedNickname.length > 0 && normalizedNickname.length <= 50;
   const isNicknameVerified = verifiedNickname === normalizedNickname;
   const canRegister =
     isNicknameVerified &&
-    isEmailVerified &&
+    verified &&
     isPasswordValid(password) &&
     !registerMutation.isPending;
 
   function changeEmail(nextEmail: string) {
+    sendCodeMutation.reset();
+    confirmCodeMutation.reset();
     setEmail(nextEmail);
     if (nextEmail === email) return;
     setHasSentCode(false);
@@ -111,6 +125,7 @@ export function RegisterForm({
 
   function sendVerificationCode() {
     if (!isEmailValid) return;
+    confirmCodeMutation.reset();
     sendCodeMutation.mutate(
       { email },
       {
@@ -143,7 +158,7 @@ export function RegisterForm({
     if (!canRegister) return;
     registerMutation.mutate({
       nickname: nickname.trim(),
-      email,
+      ...(mobile && proof ? proof : { email }),
       password,
       remember: true,
     });
@@ -154,7 +169,7 @@ export function RegisterForm({
       <div className={registerFormStyles.intro}>
         <h1 className={registerFormStyles.title}>회원가입</h1>
         <p className={registerFormStyles.description}>
-          이메일 인증 후 기본 정보를 입력해 주세요.
+          이메일 또는 휴대전화 인증 후 기본 정보를 입력해 주세요.
         </p>
       </div>
       <form onSubmit={submit} className={registerFormStyles.form}>
@@ -199,86 +214,141 @@ export function RegisterForm({
               </p>
             )}
         </div>
-        <label className={registerFormStyles.field}>
-          <span className={registerFormStyles.label}>이메일</span>
-          <div className={registerFormStyles.inputActionRow}>
-            <div className={registerFormStyles.fieldControl}>
-              <Mail className={registerFormStyles.fieldIcon} size={18} />
-              <Input
-                name="email"
-                type="email"
-                required
-                value={email}
-                onChange={(event) => changeEmail(event.target.value)}
-                autoComplete="email"
-                placeholder="name@example.com"
-                className={registerFormStyles.input}
-              />
+        <VerificationChoice
+          mobile={mobile}
+          disabled={
+            sms.isPending ||
+            sendCodeMutation.isPending ||
+            confirmCodeMutation.isPending
+          }
+          select={(value) => {
+            setMobile(value);
+            setProof(null);
+            sms.reset();
+            changeEmail("");
+            sendCodeMutation.reset();
+            confirmCodeMutation.reset();
+          }}
+        />
+        {mobile ? (
+          proof ? (
+            <div>
+              <p className={registerFormStyles.verifiedMessage}>
+                휴대전화 인증 완료 · 010-****-{proof.phone.slice(-4)}
+              </p>
+              <Button
+                type="button"
+                variant="ghost"
+                onClick={() => setProof(null)}
+              >
+                다시 인증
+              </Button>
             </div>
-            <Button
-              type="button"
-              variant="secondary"
-              className={registerFormStyles.actionButton}
-              disabled={!isEmailValid || isEmailVerified}
-              isPending={sendCodeMutation.isPending}
-              loadingText="발송 중"
-              onClick={sendVerificationCode}
-            >
-              {hasSentCode ? "재발송" : "인증번호 받기"}
-            </Button>
-          </div>
-        </label>
-        {hasSentCode && !isEmailVerified && (
-          <div className={registerFormStyles.verificationBlock}>
+          ) : (
+            <PhoneCode request={sms} onVerified={setProof} />
+          )
+        ) : (
+          <>
             <label className={registerFormStyles.field}>
-              <span className={registerFormStyles.label}>인증번호</span>
+              <span className={registerFormStyles.label}>이메일</span>
               <div className={registerFormStyles.inputActionRow}>
                 <div className={registerFormStyles.fieldControl}>
-                  <KeyRound
-                    className={registerFormStyles.fieldIcon}
-                    size={18}
-                  />
+                  <Mail className={registerFormStyles.fieldIcon} size={18} />
                   <Input
-                    name="verificationCode"
-                    value={verificationCode}
-                    onChange={(event) =>
-                      setVerificationCode(event.target.value)
+                    name="email"
+                    type="email"
+                    disabled={
+                      sendCodeMutation.isPending ||
+                      confirmCodeMutation.isPending
                     }
-                    inputMode="numeric"
-                    autoComplete="one-time-code"
-                    placeholder="인증번호 입력"
-                    className={registerFormStyles.codeInput}
+                    required
+                    value={email}
+                    onChange={(event) => changeEmail(event.target.value)}
+                    autoComplete="email"
+                    placeholder="name@example.com"
+                    className={registerFormStyles.input}
                   />
-                  <span className={registerFormStyles.timer}>
-                    {formatVerificationTime(verificationTimer.remainingSeconds)}
-                  </span>
                 </div>
                 <Button
                   type="button"
+                  variant="secondary"
                   className={registerFormStyles.actionButton}
                   disabled={
-                    !verificationCode.trim() ||
-                    verificationTimer.remainingSeconds <= 0
+                    !isEmailValid ||
+                    isEmailVerified ||
+                    confirmCodeMutation.isPending
                   }
-                  isPending={confirmCodeMutation.isPending}
-                  loadingText="확인 중"
-                  onClick={confirmVerificationCode}
+                  isPending={sendCodeMutation.isPending}
+                  loadingText="발송 중"
+                  onClick={sendVerificationCode}
                 >
-                  인증 확인
+                  {hasSentCode ? "재발송" : "인증번호 받기"}
                 </Button>
               </div>
             </label>
-            {verificationTimer.remainingSeconds <= 0 && (
-              <p className={registerFormStyles.expiredMessage}>
-                인증번호가 만료되었습니다. 다시 발송해 주세요.
+            {hasSentCode && !isEmailVerified && (
+              <div className={registerFormStyles.verificationBlock}>
+                <label className={registerFormStyles.field}>
+                  <span className={registerFormStyles.label}>인증번호</span>
+                  <div className={registerFormStyles.inputActionRow}>
+                    <div className={registerFormStyles.fieldControl}>
+                      <KeyRound
+                        className={registerFormStyles.fieldIcon}
+                        size={18}
+                      />
+                      <Input
+                        name="verificationCode"
+                        value={verificationCode}
+                        onChange={(event) =>
+                          setVerificationCode(event.target.value)
+                        }
+                        inputMode="numeric"
+                        autoComplete="one-time-code"
+                        placeholder="인증번호 입력"
+                        className={registerFormStyles.codeInput}
+                      />
+                      <span className={registerFormStyles.timer}>
+                        {formatVerificationTime(
+                          verificationTimer.remainingSeconds,
+                        )}
+                      </span>
+                    </div>
+                    <Button
+                      type="button"
+                      className={registerFormStyles.actionButton}
+                      disabled={
+                        sendCodeMutation.isPending ||
+                        !verificationCode.trim() ||
+                        verificationTimer.remainingSeconds <= 0
+                      }
+                      isPending={confirmCodeMutation.isPending}
+                      loadingText="확인 중"
+                      onClick={confirmVerificationCode}
+                    >
+                      인증 확인
+                    </Button>
+                  </div>
+                </label>
+                {verificationTimer.remainingSeconds <= 0 && (
+                  <p className={registerFormStyles.expiredMessage}>
+                    인증번호가 만료되었습니다. 다시 발송해 주세요.
+                  </p>
+                )}
+              </div>
+            )}
+            {isEmailVerified && (
+              <p className={registerFormStyles.verifiedMessage}>
+                <CheckCircle2 size={15} /> 이메일 인증이 완료되었습니다.
               </p>
             )}
-          </div>
-        )}
-        {isEmailVerified && (
-          <p className={registerFormStyles.verifiedMessage}>
-            <CheckCircle2 size={15} /> 이메일 인증이 완료되었습니다.
-          </p>
+            {!isEmailVerified &&
+              (sendCodeMutation.error || confirmCodeMutation.error) && (
+                <p role="alert" className={registerFormStyles.expiredMessage}>
+                  {sendCodeMutation.error?.message ??
+                    confirmCodeMutation.error?.message}
+                </p>
+              )}
+          </>
         )}
         <label className={registerFormStyles.field}>
           <span className={registerFormStyles.label}>비밀번호</span>
