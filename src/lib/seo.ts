@@ -3,7 +3,7 @@ import type { Metadata } from "next";
 export const siteUrl = "https://gwiteem.com";
 export const siteName = "귀띔";
 export const siteDescription =
-  "일상·관계·직장·소비·취향·여행의 질문을 묶어 공유하고, 사람들의 생각과 친구의 속마음을 비교해 보세요. 귀띔에서 생각을 나누고 좋은 곳을 이어가요.";
+  "궁금했던 생각, 가보고 싶은 곳, 기다리던 소식. 귀띔에서 속마음을 나누고 나만의 발걸음을 찾아보세요.";
 
 export function pageMetadata(
   title: string,

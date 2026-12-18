@@ -37,7 +37,7 @@ function Content({ slug }: { slug: string }) {
     <div className={layout.root}>
       <AppHeader />
       <main className={styles.detail}>
-        <Link href="/" className={styles.back}>
+        <Link href="/surveys" className={styles.back}>
           <ArrowLeft size={16} />
           속마음으로
         </Link>
@@ -120,7 +120,7 @@ function Detail({
           deletion.mutate(undefined, {
             onSuccess: (response) => {
               toast.success(response.message);
-              router.replace("/");
+              router.replace("/surveys");
             },
             onError: (error) => toast.error(error.message),
           })

@@ -1,5 +1,7 @@
 import { pageMetadata, siteDescription, siteName, siteUrl } from "@/lib/seo";
-import HomePage from "../surveys/SurveyHome";
+import SurveyHome from "../surveys/SurveyHome";
+import { Landing } from "./Landing";
+import { redirect } from "next/navigation";
 
 type Props = {
   searchParams: Promise<Record<string, string | string[] | undefined>>;
@@ -12,16 +14,24 @@ export async function generateMetadata({ searchParams }: Props) {
     (key) => key.startsWith("utm_") || ["gclid", "fbclid"].includes(key),
   );
   return pageMetadata(
-    params.view === "my"
-      ? "마이 | 귀띔"
-      : "속마음 | 귀띔 — 질문으로 서로를 알아가요",
+    params.view === "my" ? "마이 | 귀띔" : "귀띔 | 당신의 일상에 귀띔해 드려요",
     siteDescription,
     "/",
     isMainPage,
   );
 }
 
-export default function Page() {
+export default async function Page({ searchParams }: Props) {
+  const params = await searchParams;
+  if (params.view === "my") return <SurveyHome />;
+  if (["category", "sort", "q", "scope"].some((key) => key in params)) {
+    const query = new URLSearchParams();
+    for (const [key, value] of Object.entries(params)) {
+      if (typeof value === "string") query.set(key, value);
+    }
+    redirect("/surveys?" + query);
+  }
+
   return (
     <>
       <script
@@ -38,7 +48,7 @@ export default function Page() {
           }).replace(/</g, "\\u003c"),
         }}
       />
-      <HomePage />
+      <Landing />
     </>
   );
 }

@@ -2,7 +2,7 @@ export const profileMenuStyles = {
   root: "relative",
   trigger:
     "focus-ring flex items-center gap-2 rounded-full border border-transparent p-1 pr-2 hover:border-border hover:bg-surface-muted",
-  userName: "hidden text-sm font-semibold text-ink-soft md:inline",
+  userName: "hidden max-w-28 truncate text-sm font-semibold text-ink-soft md:inline",
   chevron: "hidden text-subtle md:block",
   panel:
     "animate-state-in absolute top-[54px] right-0 z-50 w-[260px] origin-top-right overflow-hidden rounded-card border border-border bg-white p-2 shadow-2xl",

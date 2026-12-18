@@ -167,7 +167,7 @@ function SurveyFeed({ mine }: { mine: boolean }) {
     const next = new URLSearchParams(params);
     if (value) next.set(key, value);
     else next.delete(key);
-    router.push(`/?${next}`, { scroll: false });
+    router.push(`${mine ? "/" : "/surveys"}?${next}`, { scroll: false });
   }
   const items = list.data?.pages.flatMap((p) => p.data.items) ?? [];
   return (

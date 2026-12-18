@@ -215,7 +215,7 @@ export default function SurveyEditor() {
     <div className={layout.root}>
       <AppHeader />
       <main className={wizard.main}>
-        <Link href="/" className={styles.back}>
+        <Link href="/surveys" className={styles.back}>
           <ArrowLeft size={16} />
           속마음
         </Link>
